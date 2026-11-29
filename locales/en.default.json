@@ -400,5 +400,23 @@
       "default_title": "Default Title",
       "sticky_add_to_cart": "Quick add to cart bar"
     }
+  },
+  "pawly": {
+    "brand": {
+      "name": "PAWLY",
+      "tagline": "Warm modern essentials for happy pets"
+    },
+    "localization": {
+      "currency_symbol": "SAR",
+      "switch_language": "Switch language",
+      "language_en": "English",
+      "language_ar": "العربية"
+    },
+    "categories": {
+      "dogs": "Dogs",
+      "cats": "Cats",
+      "birds": "Birds",
+      "small_pets": "Small Pets"
+    }
   }
 }

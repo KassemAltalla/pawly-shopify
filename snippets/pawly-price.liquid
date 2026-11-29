@@ -1,0 +1,41 @@
+{%- doc -%}
+  Renders a localization-aware price using Shopify's native money formatting.
+  Preserves underlying Shopify monetary values and checkout behavior.
+  When the active currency is SAR, presents "ر.س" in Arabic locales and "SAR" in English locales.
+  When another currency is active (e.g., before manual Shopify Admin currency setup),
+  falls back cleanly to Shopify's native money / money_with_currency output.
+
+  @param {number} price - Price in minor currency units (e.g. variant.price)
+  @param {boolean} [show_currency_code] - Whether to include currency code (defaults to true)
+  @param {string} [class] - Optional extra CSS classes for the wrapper span
+
+  @example
+  {% render 'pawly-price', price: product.price %}
+{%- enddoc -%}
+
+{%- liquid
+  assign show_currency = show_currency_code | default: true
+  assign pawly_locale_code = request.locale.iso_code | downcase
+  assign pawly_is_arabic = false
+  if pawly_locale_code == 'ar' or pawly_locale_code contains 'ar-'
+    assign pawly_is_arabic = true
+  endif
+
+  assign active_currency = cart.currency.iso_code | default: localization.country.currency.iso_code | default: shop.currency
+
+  if show_currency
+    assign formatted_price = price | money_with_currency
+  else
+    assign formatted_price = price | money
+  endif
+
+  if active_currency == 'SAR'
+    if pawly_is_arabic
+      assign formatted_price = formatted_price | replace: 'SAR', 'ر.س'
+    endif
+  endif
+-%}
+
+<span class="pawly-price{% if class != blank %} {{ class }}{% endif %}">
+  <bdi>{{ formatted_price }}</bdi>
+</span>

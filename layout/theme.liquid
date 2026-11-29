@@ -1,10 +1,21 @@
 <!doctype html>
+{%- liquid
+  assign pawly_locale_code = request.locale.iso_code | downcase
+  assign pawly_dir = request.locale.direction
+  if pawly_dir == blank
+    if pawly_locale_code == 'ar' or pawly_locale_code contains 'ar-'
+      assign pawly_dir = 'rtl'
+    else
+      assign pawly_dir = 'ltr'
+    endif
+  endif
+-%}
 <html
   {% if request.design_mode %}
     class="shopify-design-mode"
   {% endif %}
   lang="{{ request.locale.iso_code }}"
-  dir="{{ request.locale.direction | default: 'ltr' }}"
+  dir="{{ pawly_dir }}"
 >
   <head>
     {%- if settings.favicon != blank -%}
@@ -19,6 +30,7 @@
 
     {%- render 'meta-tags' -%}
     {%- render 'stylesheets' -%}
+    {%- render 'pawly-fonts' -%}
     {%- render 'card-hover-effect-styles' -%}
     {%- render 'scripts' -%}
     {%- render 'theme-styles-variables' -%}

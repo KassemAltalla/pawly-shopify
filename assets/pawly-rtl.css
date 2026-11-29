@@ -1,0 +1,77 @@
+/*
+ * PAWLY Arabic & RTL Foundation
+ * Scoped to RTL / Arabic locales only — never alters English LTR layout.
+ * Complements Horizon's native dir="rtl" handling with PAWLY typography and logical utilities.
+ */
+
+/* Logical alignment utilities safe for both LTR and RTL */
+.pawly-text-start {
+  text-align: start;
+}
+
+.pawly-text-end {
+  text-align: end;
+}
+
+/* Arabic locale & RTL typography + line-height (+2px per design.md) */
+:root[dir='rtl'],
+:root[lang^='ar'] {
+  --pawly-font-active: var(--pawly-font-arabic);
+  --pawly-ar-line-height-offset: 2px;
+
+  /* Arabic script requires +2px line-height compensation and zero negative tracking */
+  --pawly-leading-hero: calc(2.75rem + var(--pawly-ar-line-height-offset));
+  --pawly-leading-section: calc(2.125rem + var(--pawly-ar-line-height-offset));
+  --pawly-leading-heading-sm: calc(1.75rem + var(--pawly-ar-line-height-offset));
+  --pawly-leading-product-title: calc(1.375rem + var(--pawly-ar-line-height-offset));
+  --pawly-leading-body-lg: calc(1.625rem + var(--pawly-ar-line-height-offset));
+  --pawly-leading-body-md: calc(1.375rem + var(--pawly-ar-line-height-offset));
+  --pawly-leading-label-md: calc(1.125rem + var(--pawly-ar-line-height-offset));
+  --pawly-leading-label-sm: calc(0.875rem + var(--pawly-ar-line-height-offset));
+
+  --pawly-tracking-hero: 0em;
+  --pawly-tracking-section: 0em;
+  --pawly-tracking-label-sm: 0em;
+}
+
+@media screen and (min-width: 1024px) {
+  :root[dir='rtl'],
+  :root[lang^='ar'] {
+    --pawly-leading-hero: calc(4rem + var(--pawly-ar-line-height-offset));
+    --pawly-leading-section: calc(2.75rem + var(--pawly-ar-line-height-offset));
+  }
+}
+
+/* Prevent cursive glyph disconnection in Arabic headings and labels */
+:root[dir='rtl'] body,
+:root[lang^='ar'] body {
+  font-family: var(--pawly-font-arabic);
+  letter-spacing: 0;
+}
+
+:root[dir='rtl'] h1,
+:root[dir='rtl'] h2,
+:root[dir='rtl'] h3,
+:root[dir='rtl'] h4,
+:root[dir='rtl'] h5,
+:root[dir='rtl'] h6,
+:root[lang^='ar'] h1,
+:root[lang^='ar'] h2,
+:root[lang^='ar'] h3,
+:root[lang^='ar'] h4,
+:root[lang^='ar'] h5,
+:root[lang^='ar'] h6 {
+  font-family: var(--pawly-font-arabic);
+  letter-spacing: 0;
+}
+
+/* Mirror directional icons (arrows, chevrons, navigation indicators) in RTL */
+[dir='rtl'] .pawly-icon-directional {
+  transform: scaleX(-1);
+}
+
+/* Keep numeric prices and currency symbols cleanly ordered in RTL */
+[dir='rtl'] .pawly-price bdi {
+  direction: rtl;
+  unicode-bidi: isolate;
+}

@@ -1,0 +1,31 @@
+{%- doc -%}
+  Loads PAWLY locale-appropriate webfonts with font-display: swap.
+  - Arabic locales: IBM Plex Sans Arabic (weights 400, 500, 600, 700)
+  - English / Latin locales: Plus Jakarta Sans (weights 400, 500, 600, 700)
+
+  @example
+  {% render 'pawly-fonts' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign pawly_locale_code = request.locale.iso_code | downcase
+  assign pawly_is_arabic = false
+  if pawly_locale_code == 'ar' or pawly_locale_code contains 'ar-'
+    assign pawly_is_arabic = true
+  endif
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+{%- if pawly_is_arabic -%}
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+  >
+{%- else -%}
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  >
+{%- endif -%}
