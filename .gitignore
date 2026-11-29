@@ -1,0 +1,32 @@
+# Local agent data
+.agents/
+
+# Shopify local development data
+.shopify/
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and local workspace data
+.vscode/
+.idea/
+
+# Backup and temporary files
+*.bak
+*.tmp
+*.backup
+PAWLY-backups/

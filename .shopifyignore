@@ -1,0 +1,28 @@
+# Local agent and tooling files
+.agents/*
+.shopify/*
+.github/*
+.git/*
+.gitignore
+.shopifyignore
+.vscode/*
+.idea/*
+node_modules/*
+
+# Project documentation
+design.md
+DESIGN.md
+README.md
+
+# Environment, logs, and backups
+.env
+.env.*
+*.log
+logs/*
+*.bak
+*.tmp
+*.backup
+PAWLY-backups/*
+.DS_Store
+Thumbs.db
+desktop.ini
