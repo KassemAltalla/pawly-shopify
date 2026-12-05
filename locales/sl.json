@@ -393,5 +393,76 @@
       "success_moderated": "Komentar je bil objavljen, čakanje na odobritev",
       "success": "Komentar je bil objavljen"
     }
+  },
+  "pawly": {
+    "brand": {
+      "name": "PAWLY.",
+      "tagline": "Happier pets. Happier homes."
+    },
+    "localization": {
+      "currency_symbol": "SAR",
+      "switch_language": "Switch language",
+      "language_en": "English",
+      "language_ar": "العربية"
+    },
+    "categories": {
+      "dogs": "Dogs",
+      "cats": "Cats",
+      "birds": "Birds",
+      "small_pets": "Small Pets"
+    },
+    "hero": {
+      "default_heading": "Happier pets. Happier homes."
+    },
+    "navigation": {
+      "breadcrumbs": "Breadcrumb",
+      "home": "Home"
+    },
+    "product": {
+      "choose_options": "Choose options",
+      "specifications": "Specifications"
+    },
+    "collection": {
+      "products_count": "{{ count }} items"
+    },
+    "actions": {
+      "browse_catalog": "Browse catalog"
+    },
+    "journal": {
+      "read_more": "Read article"
+    },
+    "newsletter": {
+      "email_label": "Email address",
+      "email_placeholder": "Enter your email address",
+      "success": "Thank you for subscribing to PAWLY updates."
+    },
+    "empty": {
+      "collections_title": "No collections configured yet",
+      "collections_text": "Select store collections in the Theme Editor to showcase them here.",
+      "products_title": "No products available yet",
+      "products_text": "Add products or select a populated collection in the Theme Editor.",
+      "brands_title": "No partner brands configured yet",
+      "brands_text": "Add verified brand blocks in the Theme Editor to display them on the storefront.",
+      "journal_title": "Pet Journal coming soon",
+      "journal_text": "Connect a Shopify blog with published articles in the Theme Editor to populate this section.",
+      "testimonials_title": "No customer testimonials added yet",
+      "testimonials_text": "Add verified customer feedback blocks in the Theme Editor. This section remains hidden on the storefront until populated.",
+      "faq_title": "No FAQ items configured yet",
+      "faq_text": "Add question and answer blocks in the Theme Editor. This section remains hidden until populated.",
+      "reviews_title": "Reviews app slot",
+      "reviews_text": "Add a supported Shopify reviews app block in the Theme Editor to display verified product reviews."
+    },
+    "metafields": {
+      "pet_type": "Pet type",
+      "product_type": "Product type",
+      "brand": "Brand",
+      "age_group": "Age group",
+      "weight": "Weight",
+      "material": "Material",
+      "ingredients": "Ingredients",
+      "benefits": "Key benefits",
+      "usage_instructions": "Feeding & usage guide",
+      "size_guide": "Size guide"
+    }
   }
 }

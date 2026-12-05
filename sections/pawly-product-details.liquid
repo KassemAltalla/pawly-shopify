@@ -1,0 +1,279 @@
+{% comment %}
+  Section contract: PAWLY Product Specifications & Feeding/Usage Guide.
+  Conditionally renders structured product metafields when populated:
+  custom.pet_type, custom.product_type, custom.brand, custom.material,
+  custom.ingredients, custom.weight, custom.size_guide, custom.age_group,
+  custom.benefits, custom.usage_instructions.
+  Automatically hides every empty field and hides the entire section when no metafields contain data.
+{% endcomment %}
+
+{%- liquid
+  assign m_pet_type = product.metafields.custom.pet_type.value
+  assign m_product_type = product.metafields.custom.product_type.value
+  assign m_brand = product.metafields.custom.brand.value
+  assign m_material = product.metafields.custom.material.value
+  assign m_weight = product.metafields.custom.weight.value
+  assign m_age_group = product.metafields.custom.age_group.value
+  assign m_ingredients = product.metafields.custom.ingredients
+  assign m_benefits = product.metafields.custom.benefits
+  assign m_usage = product.metafields.custom.usage_instructions
+  assign m_size_guide = product.metafields.custom.size_guide
+
+  assign has_specs = false
+  if m_pet_type != blank or m_product_type != blank or m_brand != blank or m_material != blank or m_weight != blank or m_age_group != blank
+    assign has_specs = true
+  endif
+
+  assign has_guides = false
+  if m_ingredients != blank or m_benefits != blank or m_usage != blank or m_size_guide != blank
+    assign has_guides = true
+  endif
+-%}
+
+{%- if has_specs or has_guides -%}
+  <section class="pawly-section pawly-section--surface">
+    <div class="pawly-container">
+      {% render 'pawly-section-heading',
+        eyebrow: section.settings.eyebrow,
+        heading: section.settings.heading
+      %}
+
+      <div class="pawly-pdp-details__grid">
+        {%- if has_specs -%}
+          <div class="pawly-pdp-specs">
+            <h3 class="pawly-pdp-details__subheading">{{ 'pawly.product.specifications' | t }}</h3>
+            <dl class="pawly-pdp-specs__list">
+              {%- if m_pet_type != blank -%}
+                <div class="pawly-pdp-specs__row">
+                  <dt>{{ 'pawly.metafields.pet_type' | t }}</dt>
+                  <dd>{{ m_pet_type | escape }}</dd>
+                </div>
+              {%- endif -%}
+              {%- if m_product_type != blank -%}
+                <div class="pawly-pdp-specs__row">
+                  <dt>{{ 'pawly.metafields.product_type' | t }}</dt>
+                  <dd>{{ m_product_type | escape }}</dd>
+                </div>
+              {%- endif -%}
+              {%- if m_brand != blank -%}
+                <div class="pawly-pdp-specs__row">
+                  <dt>{{ 'pawly.metafields.brand' | t }}</dt>
+                  <dd><bdi>{{ m_brand | escape }}</bdi></dd>
+                </div>
+              {%- endif -%}
+              {%- if m_age_group != blank -%}
+                <div class="pawly-pdp-specs__row">
+                  <dt>{{ 'pawly.metafields.age_group' | t }}</dt>
+                  <dd>{{ m_age_group | escape }}</dd>
+                </div>
+              {%- endif -%}
+              {%- if m_weight != blank -%}
+                <div class="pawly-pdp-specs__row">
+                  <dt>{{ 'pawly.metafields.weight' | t }}</dt>
+                  <dd><bdi>{{ m_weight | escape }}</bdi></dd>
+                </div>
+              {%- endif -%}
+              {%- if m_material != blank -%}
+                <div class="pawly-pdp-specs__row">
+                  <dt>{{ 'pawly.metafields.material' | t }}</dt>
+                  <dd>{{ m_material | escape }}</dd>
+                </div>
+              {%- endif -%}
+            </dl>
+          </div>
+        {%- endif -%}
+
+        {%- if has_guides -%}
+          <div class="pawly-pdp-guides">
+            {%- if m_ingredients != blank -%}
+              <details class="pawly-guide-item" open>
+                <summary class="pawly-guide-item__summary">
+                  <span>{{ 'pawly.metafields.ingredients' | t }}</span>
+                  <span class="pawly-guide-item__chevron" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 18 %}</span>
+                </summary>
+                <div class="pawly-guide-item__body rte">{{ m_ingredients | metafield_tag }}</div>
+              </details>
+            {%- endif -%}
+
+            {%- if m_benefits != blank -%}
+              <details class="pawly-guide-item">
+                <summary class="pawly-guide-item__summary">
+                  <span>{{ 'pawly.metafields.benefits' | t }}</span>
+                  <span class="pawly-guide-item__chevron" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 18 %}</span>
+                </summary>
+                <div class="pawly-guide-item__body rte">{{ m_benefits | metafield_tag }}</div>
+              </details>
+            {%- endif -%}
+
+            {%- if m_usage != blank -%}
+              <details class="pawly-guide-item">
+                <summary class="pawly-guide-item__summary">
+                  <span>{{ 'pawly.metafields.usage_instructions' | t }}</span>
+                  <span class="pawly-guide-item__chevron" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 18 %}</span>
+                </summary>
+                <div class="pawly-guide-item__body rte">{{ m_usage | metafield_tag }}</div>
+              </details>
+            {%- endif -%}
+
+            {%- if m_size_guide != blank -%}
+              <details class="pawly-guide-item">
+                <summary class="pawly-guide-item__summary">
+                  <span>{{ 'pawly.metafields.size_guide' | t }}</span>
+                  <span class="pawly-guide-item__chevron" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 18 %}</span>
+                </summary>
+                <div class="pawly-guide-item__body rte">{{ m_size_guide | metafield_tag }}</div>
+              </details>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .pawly-pdp-details__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .pawly-pdp-details__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+  }
+
+  .pawly-pdp-specs {
+    background-color: var(--pawly-color-canvas);
+    border: var(--pawly-border-thin);
+    border-radius: var(--pawly-radius-card);
+    padding: 1.5rem;
+    text-align: start;
+  }
+
+  .pawly-pdp-details__subheading {
+    margin: 0 0 1rem;
+    font-size: var(--pawly-text-heading-sm);
+    font-weight: 700;
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-pdp-specs__list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pawly-pdp-specs__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.75rem;
+    border-block-end: var(--pawly-border-thin);
+    font-size: var(--pawly-text-body-md);
+  }
+
+  .pawly-pdp-specs__row:last-child {
+    border-block-end: none;
+    padding-block-end: 0;
+  }
+
+  .pawly-pdp-specs__row dt {
+    color: var(--pawly-color-dark-muted);
+    font-weight: 600;
+  }
+
+  .pawly-pdp-specs__row dd {
+    margin: 0;
+    color: var(--pawly-color-charcoal);
+    font-weight: 500;
+    text-align: end;
+  }
+
+  .pawly-pdp-guides {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .pawly-guide-item {
+    background-color: var(--pawly-color-canvas);
+    border: var(--pawly-border-thin);
+    border-radius: var(--pawly-radius-card-mobile);
+    overflow: hidden;
+  }
+
+  .pawly-guide-item__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.125rem 1.25rem;
+    font-size: var(--pawly-text-body-md);
+    font-weight: 700;
+    color: var(--pawly-color-charcoal);
+    cursor: pointer;
+    list-style: none;
+    text-align: start;
+  }
+
+  .pawly-guide-item__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pawly-guide-item__chevron {
+    display: inline-flex;
+    flex-shrink: 0;
+    transition: transform 180ms ease;
+  }
+
+  .pawly-guide-item[open] .pawly-guide-item__chevron {
+    transform: rotate(90deg);
+  }
+
+  .pawly-guide-item__body {
+    padding-block: 0 1.25rem;
+    padding-inline: 1.25rem;
+    color: var(--pawly-color-dark-secondary);
+    font-size: var(--pawly-text-body-md);
+    line-height: var(--pawly-leading-body-md);
+    text-align: start;
+  }
+
+  .pawly-guide-item__body p:first-child {
+    margin-block-start: 0;
+  }
+
+  .pawly-guide-item__body p:last-child {
+    margin-block-end: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PAWLY Product Details",
+  "tag": "div",
+  "class": "pawly-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Product Details"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Specifications & Care Guide"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWLY Product Details"
+    }
+  ]
+}
+{% endschema %}

@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */{
   "sections": {
+    "pawly_breadcrumbs": {
+      "type": "pawly-breadcrumbs-bar",
+      "settings": {}
+    },
     "section": {
       "type": "main-blog-post",
       "blocks": {
@@ -91,6 +95,7 @@
     }
   },
   "order": [
+    "pawly_breadcrumbs",
     "section"
   ]
 }

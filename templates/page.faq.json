@@ -1,0 +1,94 @@
+{
+  "sections": {
+    "pawly_breadcrumbs": {
+      "type": "pawly-breadcrumbs-bar",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "title": {
+          "type": "text",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "content": {
+          "type": "text",
+          "settings": {
+            "text": "{{ closest.page.content }}",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "content"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "gap": 24,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 24
+      }
+    },
+    "pawly_faq": {
+      "type": "pawly-faq",
+      "settings": {
+        "eyebrow": "Support",
+        "heading": "Frequently Asked Questions",
+        "subtitle": "Configure store FAQ items in the Theme Editor."
+      }
+    },
+    "pawly_newsletter": {
+      "type": "pawly-newsletter",
+      "settings": {
+        "eyebrow": "Stay in the Loop",
+        "heading": "Join the PAWLY community",
+        "subtitle": "Receive new arrivals, care guides, and store updates directly in your inbox.",
+        "button_label": "Subscribe"
+      }
+    }
+  },
+  "order": [
+    "pawly_breadcrumbs",
+    "main",
+    "pawly_faq",
+    "pawly_newsletter"
+  ]
+}
+

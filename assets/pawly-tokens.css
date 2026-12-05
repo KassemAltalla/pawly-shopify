@@ -138,6 +138,7 @@
 
 /* Reusable logical layout container for PAWLY Phase 2+ sections */
 .pawly-container {
+  box-sizing: border-box;
   inline-size: 100%;
   max-inline-size: var(--pawly-container-max);
   margin-inline: auto;

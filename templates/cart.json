@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */{
   "sections": {
+    "pawly_breadcrumbs": {
+      "type": "pawly-breadcrumbs-bar",
+      "settings": {}
+    },
     "cart-section": {
       "type": "main-cart",
       "blocks": {
@@ -249,6 +253,7 @@
     }
   },
   "order": [
+    "pawly_breadcrumbs",
     "cart-section",
     "product_list_NNFgcy"
   ]

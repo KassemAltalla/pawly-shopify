@@ -1,0 +1,52 @@
+{%- doc -%}
+  Renders a reusable PAWLY collection card with 1:1 media frame, real Shopify product count, and RTL-aware arrow.
+
+  @param {collection} collection - Shopify collection object
+  @param {image} [custom_image] - Optional merchant override image
+  @param {string} [custom_title] - Optional merchant override title
+  @param {string} [fallback_icon] - Optional icon name (dog, cat, bird, small-pet, paw) when no image exists
+
+  @example
+  {% render 'pawly-collection-card', collection: collection, fallback_icon: 'paw' %}
+{%- enddoc -%}
+
+{%- if collection != blank -%}
+  {%- liquid
+    assign card_image = custom_image | default: collection.featured_image
+    if card_image == blank and collection.products.first != blank
+      assign card_image = collection.products.first.featured_image
+    endif
+    assign card_title = custom_title | default: collection.title
+    assign icon_name = fallback_icon | default: 'paw'
+  -%}
+
+  <a class="pawly-collection-card" href="{{ collection.url }}">
+    <div class="pawly-collection-card__media">
+      {%- if card_image != blank -%}
+        {{
+          card_image
+          | image_url: width: 640
+          | image_tag:
+            class: 'pawly-collection-card__img',
+            loading: 'lazy',
+            widths: '240, 360, 540, 640',
+            sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw',
+            alt: card_image.alt | default: card_title
+        }}
+      {%- else -%}
+        {% render 'pawly-icons', name: icon_name, size: 42 %}
+      {%- endif -%}
+    </div>
+
+    <div class="pawly-collection-card__meta">
+      <div>
+        <h3 class="pawly-collection-card__title"><bdi>{{ card_title | escape }}</bdi></h3>
+        <p class="pawly-collection-card__count">
+          {{ 'pawly.collection.products_count' | t: count: collection.all_products_count }}
+        </p>
+      </div>
+      {% render 'pawly-icons', name: 'arrow', size: 18 %}
+    </div>
+  </a>
+{%- endif -%}
+

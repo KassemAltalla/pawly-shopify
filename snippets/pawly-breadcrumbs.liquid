@@ -1,0 +1,82 @@
+{%- doc -%}
+  Renders accessible semantic breadcrumbs adapting to collection, product, search, cart, page, blog, and article templates.
+
+  @example
+  {% render 'pawly-breadcrumbs' %}
+{%- enddoc -%}
+
+{%- unless template.name == 'index' -%}
+  <nav class="pawly-breadcrumbs" aria-label="{{ 'pawly.navigation.breadcrumbs' | t }}">
+    <ol class="pawly-breadcrumbs__list">
+      <li class="pawly-breadcrumbs__item">
+        <a class="pawly-breadcrumbs__link" href="{{ routes.root_url }}">{{ 'pawly.navigation.home' | t }}</a>
+      </li>
+
+      {%- case template.name -%}
+        {%- when 'collection' -%}
+          <li class="pawly-breadcrumbs__item" aria-current="page">
+            <span class="pawly-breadcrumbs__sep" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 14 %}</span>
+            <span class="pawly-breadcrumbs__current"><bdi>{{ collection.title | escape }}</bdi></span>
+          </li>
+
+        {%- when 'product' -%}
+          {%- if collection -%}
+            <li class="pawly-breadcrumbs__item">
+              <span class="pawly-breadcrumbs__sep" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 14 %}</span>
+              <a class="pawly-breadcrumbs__link" href="{{ collection.url }}"><bdi>{{ collection.title | escape }}</bdi></a>
+            </li>
+          {%- elsif product.collections.size > 0 -%}
+            {%- assign first_col = product.collections.first -%}
+            <li class="pawly-breadcrumbs__item">
+              <span class="pawly-breadcrumbs__sep" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 14 %}</span>
+              <a class="pawly-breadcrumbs__link" href="{{ first_col.url }}"><bdi>{{ first_col.title | escape }}</bdi></a>
+            </li>
+          {%- endif -%}
+          <li class="pawly-breadcrumbs__item" aria-current="page">
+            <span class="pawly-breadcrumbs__sep" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 14 %}</span>
+            <span class="pawly-breadcrumbs__current"><bdi>{{ product.title | escape }}</bdi></span>
+          </li>
+
+        {%- when 'search' -%}
+          <li class="pawly-breadcrumbs__item" aria-current="page">
+            <span class="pawly-breadcrumbs__sep" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 14 %}</span>
+            <span class="pawly-breadcrumbs__current">{{ 'content.search_results' | t }}</span>
+          </li>
+
+        {%- when 'cart' -%}
+          <li class="pawly-breadcrumbs__item" aria-current="page">
+            <span class="pawly-breadcrumbs__sep" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 14 %}</span>
+            <span class="pawly-breadcrumbs__current">{{ 'content.cart_title' | t }}</span>
+          </li>
+
+        {%- when 'blog' -%}
+          <li class="pawly-breadcrumbs__item" aria-current="page">
+            <span class="pawly-breadcrumbs__sep" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 14 %}</span>
+            <span class="pawly-breadcrumbs__current"><bdi>{{ blog.title | escape }}</bdi></span>
+          </li>
+
+        {%- when 'article' -%}
+          <li class="pawly-breadcrumbs__item">
+            <span class="pawly-breadcrumbs__sep" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 14 %}</span>
+            <a class="pawly-breadcrumbs__link" href="{{ blog.url }}"><bdi>{{ blog.title | escape }}</bdi></a>
+          </li>
+          <li class="pawly-breadcrumbs__item" aria-current="page">
+            <span class="pawly-breadcrumbs__sep" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 14 %}</span>
+            <span class="pawly-breadcrumbs__current"><bdi>{{ article.title | escape }}</bdi></span>
+          </li>
+
+        {%- when 'page' -%}
+          <li class="pawly-breadcrumbs__item" aria-current="page">
+            <span class="pawly-breadcrumbs__sep" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 14 %}</span>
+            <span class="pawly-breadcrumbs__current"><bdi>{{ page.title | escape }}</bdi></span>
+          </li>
+
+        {%- when 'list-collections' -%}
+          <li class="pawly-breadcrumbs__item" aria-current="page">
+            <span class="pawly-breadcrumbs__sep" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 14 %}</span>
+            <span class="pawly-breadcrumbs__current">{{ 'content.search_results_resource_collections' | t }}</span>
+          </li>
+      {%- endcase -%}
+    </ol>
+  </nav>
+{%- endunless -%}

@@ -1,0 +1,139 @@
+{% comment %}
+  Section contract: PAWLY Collection Hero.
+  Renders collection breadcrumbs, single H1 title, live product count pill, description,
+  and optional collection featured image.
+{% endcomment %}
+
+<section class="pawly-collection-hero">
+  <div class="pawly-container">
+    {% render 'pawly-breadcrumbs' %}
+
+    <div class="pawly-collection-hero__card{% if section.settings.show_image and collection.image != blank %} pawly-collection-hero__card--with-media{% endif %}">
+      <div class="pawly-collection-hero__copy">
+        <span class="pawly-eyebrow">
+          {{ 'pawly.collection.products_count' | t: count: collection.products_count }}
+        </span>
+        <h1 class="pawly-collection-hero__title"><bdi>{{ collection.title | escape }}</bdi></h1>
+        {%- if section.settings.show_description and collection.description != blank -%}
+          <div class="pawly-collection-hero__desc rte">
+            {{ collection.description }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_image and collection.image != blank -%}
+        <div class="pawly-collection-hero__media">
+          {{
+            collection.image
+            | image_url: width: 900
+            | image_tag:
+              class: 'pawly-collection-hero__img',
+              loading: 'eager',
+              fetchpriority: 'high',
+              widths: '360, 540, 720, 900',
+              sizes: '(min-width: 1024px) 36vw, 100vw',
+              alt: collection.image.alt | default: collection.title
+          }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pawly-collection-hero {
+    padding-block-end: 1.5rem;
+  }
+
+  .pawly-collection-hero__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+    background-color: var(--pawly-color-white);
+    border: var(--pawly-border-thin);
+    border-radius: var(--pawly-radius-card-lg);
+    padding: 1.5rem;
+    margin-block-start: 0.5rem;
+  }
+
+  @media screen and (min-width: 768px) {
+    .pawly-collection-hero__card {
+      padding: 2.25rem;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .pawly-collection-hero__card--with-media {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    }
+  }
+
+  .pawly-collection-hero__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: start;
+  }
+
+  .pawly-collection-hero__title {
+    margin: 0;
+    font-size: var(--pawly-text-section);
+    font-weight: 700;
+    line-height: var(--pawly-leading-section);
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-collection-hero__desc {
+    color: var(--pawly-color-dark-secondary);
+    font-size: var(--pawly-text-body-md);
+    line-height: var(--pawly-leading-body-md);
+    max-inline-size: 46rem;
+  }
+
+  .pawly-collection-hero__desc p:last-child {
+    margin-block-end: 0;
+  }
+
+  .pawly-collection-hero__media {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--pawly-radius-card);
+    overflow: hidden;
+    background-color: var(--pawly-color-canvas);
+  }
+
+  .pawly-collection-hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PAWLY Collection Hero",
+  "tag": "div",
+  "class": "pawly-section-wrapper",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show collection image when available",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWLY Collection Hero"
+    }
+  ]
+}
+{% endschema %}
+

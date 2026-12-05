@@ -1,0 +1,205 @@
+{% comment %}
+  Section contract: PAWLY Pet Journal.
+  Renders real Shopify blog articles from a merchant-selected blog, or a clean empty state
+  when no blog or articles are published yet.
+{% endcomment %}
+
+{%- liquid
+  assign journal_blog = section.settings.blog
+  assign journal_url = journal_blog.url | default: section.settings.link_url
+-%}
+
+<section class="pawly-section pawly-section--surface">
+  <div class="pawly-container">
+    {% render 'pawly-section-heading',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      subtitle: section.settings.subtitle,
+      link_label: section.settings.link_label,
+      link_url: journal_url
+    %}
+
+    {%- if journal_blog != blank and journal_blog.articles_count > 0 -%}
+      <div class="pawly-grid--3">
+        {%- for post in journal_blog.articles limit: section.settings.articles_to_show -%}
+          <article class="pawly-journal-card">
+            <a class="pawly-journal-card__media" href="{{ post.url }}" aria-label="{{ post.title | escape }}">
+              {%- if post.image != blank -%}
+                {{
+                  post.image
+                  | image_url: width: 720
+                  | image_tag:
+                    class: 'pawly-journal-card__img',
+                    loading: 'lazy',
+                    widths: '320, 480, 720',
+                    sizes: '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw',
+                    alt: post.image.alt | default: post.title
+                }}
+              {%- else -%}
+                <span class="pawly-journal-card__placeholder" aria-hidden="true">
+                  {% render 'pawly-icons', name: 'paw', size: 32 %}
+                </span>
+              {%- endif -%}
+            </a>
+            <div class="pawly-journal-card__body">
+              <time class="pawly-journal-card__date" datetime="{{ post.published_at | date: '%Y-%m-%d' }}">
+                {{ post.published_at | date: format: 'abbreviated_date' }}
+              </time>
+              <h3 class="pawly-journal-card__title">
+                <a href="{{ post.url }}"><bdi>{{ post.title | escape }}</bdi></a>
+              </h3>
+              {%- if post.excerpt_or_content != blank -%}
+                <p class="pawly-journal-card__excerpt">
+                  {{ post.excerpt_or_content | strip_html | truncate: 130 | escape }}
+                </p>
+              {%- endif -%}
+              <a class="pawly-link-arrow" href="{{ post.url }}">
+                <span>{{ 'pawly.journal.read_more' | t }}</span>
+                {% render 'pawly-icons', name: 'arrow', size: 15 %}
+              </a>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="pawly-empty-state">
+        <h3 class="pawly-empty-state__title">{{ 'pawly.empty.journal_title' | t }}</h3>
+        <p class="pawly-empty-state__text">{{ 'pawly.empty.journal_text' | t }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .pawly-journal-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--pawly-color-canvas);
+    border: var(--pawly-border-thin);
+    border-radius: var(--pawly-radius-card);
+    overflow: hidden;
+    height: 100%;
+  }
+
+  .pawly-journal-card__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    background-color: var(--pawly-color-soft-surface);
+    overflow: hidden;
+  }
+
+  .pawly-journal-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pawly-journal-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pawly-color-gray-neutral);
+  }
+
+  .pawly-journal-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 1.25rem;
+    text-align: start;
+    flex: 1 1 auto;
+  }
+
+  .pawly-journal-card__date {
+    font-size: var(--pawly-text-label-sm);
+    font-weight: 600;
+    color: var(--pawly-color-dark-muted);
+  }
+
+  .pawly-journal-card__title {
+    margin: 0;
+    font-size: var(--pawly-text-heading-sm);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-journal-card__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pawly-journal-card__title a:hover {
+    text-decoration: underline;
+  }
+
+  .pawly-journal-card__excerpt {
+    margin: 0 0 auto;
+    font-size: var(--pawly-text-body-md);
+    line-height: var(--pawly-leading-body-md);
+    color: var(--pawly-color-dark-secondary);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PAWLY Pet Journal",
+  "tag": "div",
+  "class": "pawly-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Pet Journal"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Care guides and everyday tips"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Practical nutrition, play, and grooming reads for pet parents."
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "range",
+      "id": "articles_to_show",
+      "label": "Articles to show",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "View all label",
+      "default": "Read all articles"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Fallback link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWLY Pet Journal"
+    }
+  ]
+}
+{% endschema %}
+

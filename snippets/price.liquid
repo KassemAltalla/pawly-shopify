@@ -60,7 +60,9 @@
     assign use_currency = true
   endif
 
-  # Format all prices
+  # Format all prices via native Shopify money filters; preserve numeric inputs for pawly-price
+  assign raw_price = price
+  assign raw_compare_at_price = compare_at_price
   if use_currency
     assign price = price | money_with_currency
     assign compare_at_price = compare_at_price | money_with_currency
@@ -72,6 +74,13 @@
     assign price_min = price_min | money
     assign price_max = price_max | money
   endif
+
+  assign pawly_locale_code = request.locale.iso_code | downcase
+  assign active_currency = cart.currency.iso_code | default: localization.country.currency.iso_code | default: shop.currency
+  if active_currency == 'SAR' and pawly_locale_code == 'ar' or active_currency == 'SAR' and pawly_locale_code contains 'ar-'
+    assign price_min = price_min | replace: 'SAR', 'ر.س'
+    assign price_max = price_max | replace: 'SAR', 'ر.س'
+  endif
 -%}
 
 <div ref="priceContainer">
@@ -80,7 +89,7 @@
     {% if show_compare_price %}
       <span class="price-item__group compare-at-price">
         <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
-        <bdi>{{- compare_at_price -}}</bdi>
+        {% render 'pawly-price', price: raw_compare_at_price, show_currency_code: use_currency, inline: true %}
       </span>
     {% endif %}
     <span class="price-item__group price">
@@ -93,26 +102,26 @@
       {% if show_sale_price_first %}
         <span class="price-item__group price">
           <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
-          <bdi>{{ price | default: '&nbsp;' }}</bdi>
+          {% render 'pawly-price', price: raw_price, show_currency_code: use_currency, inline: true %}
         </span>
         <span class="price-item__group price-item--regular compare-at-price">
           <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
-          <bdi>{{- compare_at_price -}}</bdi>
+          {% render 'pawly-price', price: raw_compare_at_price, show_currency_code: use_currency, inline: true %}
         </span>
       {% else %}
         <span class="price-item__group price-item--regular compare-at-price">
           <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
-          <bdi>{{- compare_at_price -}}</bdi>
+          {% render 'pawly-price', price: raw_compare_at_price, show_currency_code: use_currency, inline: true %}
         </span>
         <span class="price-item__group price">
           <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
-          <bdi>{{ price | default: '&nbsp;' }}</bdi>
+          {% render 'pawly-price', price: raw_price, show_currency_code: use_currency, inline: true %}
         </span>
       {% endif %}
     {% else %}
-      <span class="price"
-        ><bdi>{{ price | default: '&nbsp;' }}</bdi></span
-      >
+      <span class="price">
+        {% render 'pawly-price', price: raw_price, show_currency_code: use_currency, inline: true %}
+      </span>
     {% endif %}
   {% endif %}
   {%- if selected_variant.unit_price and show_unit_price %}

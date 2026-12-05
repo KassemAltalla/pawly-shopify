@@ -1,0 +1,121 @@
+{%- doc -%}
+  Renders a reusable PAWLY product card using real Shopify product data.
+  Features a 1:1 warm off-white image frame (14px radius), 18px white card shell,
+  2-line clamped title, vendor, localization-aware pawly-price, and native Shopify add-to-cart or option link.
+
+  @param {product} product - Shopify product object
+  @param {boolean} [show_vendor] - Whether to render product.vendor (default: true)
+  @param {boolean} [show_quick_add] - Whether to render quick add / choose options button (default: true)
+  @param {boolean} [lazy_load] - Whether to lazy-load product image (default: true)
+
+  @example
+  {% render 'pawly-product-card', product: product, show_vendor: true %}
+{%- enddoc -%}
+
+{%- if product != blank -%}
+  {%- liquid
+    if show_vendor == nil
+      assign display_vendor = true
+    else
+      assign display_vendor = show_vendor
+    endif
+
+    if show_quick_add == nil
+      assign display_quick_add = true
+    else
+      assign display_quick_add = show_quick_add
+    endif
+
+    if lazy_load == nil
+      assign img_loading = 'lazy'
+    elsif lazy_load
+      assign img_loading = 'lazy'
+    else
+      assign img_loading = 'eager'
+    endif
+
+    assign current_variant = product.selected_or_first_available_variant
+    assign is_sold_out = true
+    if product.available
+      assign is_sold_out = false
+    endif
+
+    assign is_on_sale = false
+    if current_variant.compare_at_price > current_variant.price
+      assign is_on_sale = true
+      assign discount_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round
+    endif
+  -%}
+
+  <article class="pawly-product-card">
+    <a class="pawly-product-card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+      {%- if is_sold_out or is_on_sale -%}
+        <div class="pawly-product-card__badges">
+          {%- if is_sold_out -%}
+            <span class="pawly-badge pawly-badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+          {%- elsif is_on_sale and discount_pct > 0 -%}
+            <span class="pawly-badge pawly-badge--sale">-{{ discount_pct }}%</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if product.featured_media != blank -%}
+        {{
+          product.featured_media
+          | image_url: width: 720
+          | image_tag:
+            class: 'pawly-product-card__img',
+            loading: img_loading,
+            widths: '240, 360, 540, 720',
+            sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw',
+            alt: product.featured_media.alt | default: product.title
+        }}
+      {%- else -%}
+        <div class="pawly-product-card__placeholder" aria-hidden="true">
+          {% render 'pawly-icons', name: 'paw', size: 36 %}
+        </div>
+      {%- endif -%}
+    </a>
+
+    <div class="pawly-product-card__body">
+      {%- if display_vendor and product.vendor != blank -%}
+        <span class="pawly-product-card__vendor"><bdi>{{ product.vendor | escape }}</bdi></span>
+      {%- endif -%}
+
+      <h3 class="pawly-product-card__title">
+        <a href="{{ product.url }}"><bdi>{{ product.title | escape }}</bdi></a>
+      </h3>
+
+      <div class="pawly-product-card__footer">
+        {% render 'pawly-price',
+          price: current_variant.price,
+          compare_at_price: current_variant.compare_at_price,
+          show_currency_code: settings.currency_code_enabled_product_cards
+        %}
+
+        {%- if display_quick_add -%}
+          <div class="pawly-product-card__actions">
+            {%- if is_sold_out -%}
+              <a class="pawly-btn pawly-btn--outline pawly-btn--sm" href="{{ product.url }}">
+                {{ 'products.product.sold_out' | t }}
+              </a>
+            {%- elsif product.has_only_default_variant -%}
+              {%- form 'product', product, novalidate: 'novalidate' -%}
+                <input type="hidden" name="id" value="{{ current_variant.id }}">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="pawly-btn pawly-btn--primary pawly-btn--sm">
+                  {{ 'products.product.add_to_cart' | t }}
+                </button>
+              {%- endform -%}
+            {%- else -%}
+              <a class="pawly-btn pawly-btn--secondary pawly-btn--sm" href="{{ product.url }}">
+                {{ 'pawly.product.choose_options' | t }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </article>
+{%- endif -%}
+

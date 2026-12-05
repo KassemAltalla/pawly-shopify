@@ -1,20 +1,27 @@
 {%- doc -%}
   Renders a localization-aware price using Shopify's native money formatting.
   Preserves underlying Shopify monetary values and checkout behavior.
-  When the active currency is SAR, presents "ر.س" in Arabic locales and "SAR" in English locales.
-  When another currency is active (e.g., before manual Shopify Admin currency setup),
-  falls back cleanly to Shopify's native money / money_with_currency output.
+  - When the active currency is SAR: renders "ر.س" in Arabic locales and "SAR" in English locales.
+  - When any other currency is active: preserves Shopify's native money formatting unchanged.
+  - Wraps output in <bdi> for clean RTL/LTR bidirectional isolation.
 
   @param {number} price - Price in minor currency units (e.g. variant.price)
+  @param {number} [compare_at_price] - Optional compare-at price in minor currency units
   @param {boolean} [show_currency_code] - Whether to include currency code (defaults to true)
-  @param {string} [class] - Optional extra CSS classes for the wrapper span
+  @param {boolean} [inline] - When true, renders only the isolated <bdi> formatted value for embedding inside native Horizon price containers
+  @param {string} [class] - Optional extra CSS classes for the wrapper element
 
   @example
-  {% render 'pawly-price', price: product.price %}
+  {% render 'pawly-price', price: product.price, compare_at_price: product.compare_at_price %}
 {%- enddoc -%}
 
 {%- liquid
-  assign show_currency = show_currency_code | default: true
+  if show_currency_code == nil
+    assign show_currency = true
+  else
+    assign show_currency = show_currency_code
+  endif
+
   assign pawly_locale_code = request.locale.iso_code | downcase
   assign pawly_is_arabic = false
   if pawly_locale_code == 'ar' or pawly_locale_code contains 'ar-'
@@ -29,13 +36,41 @@
     assign formatted_price = price | money
   endif
 
-  if active_currency == 'SAR'
-    if pawly_is_arabic
-      assign formatted_price = formatted_price | replace: 'SAR', 'ر.س'
+  assign has_compare = false
+  if compare_at_price != blank and compare_at_price > price
+    assign has_compare = true
+    if show_currency
+      assign formatted_compare = compare_at_price | money_with_currency
+    else
+      assign formatted_compare = compare_at_price | money
+    endif
+  endif
+
+  if active_currency == 'SAR' and pawly_is_arabic
+    assign formatted_price = formatted_price | replace: 'SAR', 'ر.س'
+    if has_compare
+      assign formatted_compare = formatted_compare | replace: 'SAR', 'ر.س'
     endif
   endif
 -%}
 
-<span class="pawly-price{% if class != blank %} {{ class }}{% endif %}">
-  <bdi>{{ formatted_price }}</bdi>
-</span>
+{%- if inline -%}
+  <bdi>{{ formatted_price | default: '&nbsp;' }}</bdi>
+{%- else -%}
+  <div class="pawly-price-group{% if class != blank %} {{ class }}{% endif %}">
+    <span class="pawly-price">
+      {%- if has_compare -%}
+        <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
+      {%- else -%}
+        <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
+      {%- endif -%}
+      <bdi>{{ formatted_price | default: '&nbsp;' }}</bdi>
+    </span>
+    {%- if has_compare -%}
+      <span class="pawly-price pawly-price--compare">
+        <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
+        <bdi>{{ formatted_compare }}</bdi>
+      </span>
+    {%- endif -%}
+  </div>
+{%- endif -%}

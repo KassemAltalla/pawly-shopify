@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */{
   "sections": {
+    "pawly_breadcrumbs": {
+      "type": "pawly-breadcrumbs-bar",
+      "settings": {}
+    },
     "main": {
       "type": "product-information",
       "blocks": {
@@ -465,10 +469,36 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "pawly_product_details": {
+      "type": "pawly-product-details",
+      "settings": {
+        "eyebrow": "Product Details",
+        "heading": "Specifications & Care Guide"
+      }
+    },
+    "pawly_reviews": {
+      "type": "pawly-reviews-slot",
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "Customer Reviews"
+      }
+    },
+    "pawly_recently_viewed": {
+      "type": "pawly-recently-viewed",
+      "settings": {
+        "eyebrow": "Recently Viewed",
+        "heading": "Pick up where you left off",
+        "products_to_show": 4
+      }
     }
   },
   "order": [
+    "pawly_breadcrumbs",
     "main",
-    "product_recommendations_qggXJq"
+    "pawly_product_details",
+    "pawly_reviews",
+    "product_recommendations_qggXJq",
+    "pawly_recently_viewed"
   ]
 }

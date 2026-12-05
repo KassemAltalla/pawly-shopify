@@ -1,0 +1,259 @@
+{% comment %}
+  Section contract: PAWLY Shop by Pet.
+  4-column (2 mobile / 4 desktop) pet category grid for Dogs, Cats, Birds, and Small Pets.
+  Connects to merchant-selected Shopify collections with real product counts when linked.
+{% endcomment %}
+
+<section class="pawly-section">
+  <div class="pawly-container">
+    {% render 'pawly-section-heading',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      subtitle: section.settings.subtitle,
+      link_label: section.settings.link_label,
+      link_url: section.settings.link_url
+    %}
+
+    <div class="pawly-grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign target_col = block.settings.collection
+          assign card_url = target_col.url | default: block.settings.fallback_url | default: routes.collections_url
+          assign card_img = block.settings.image | default: target_col.featured_image
+          assign card_title = block.settings.title
+          if card_title == blank and target_col != blank
+            assign card_title = target_col.title
+          endif
+        -%}
+        <a class="pawly-pet-card" href="{{ card_url }}" {{ block.shopify_attributes }}>
+          <div class="pawly-pet-card__media">
+            {%- if card_img != blank -%}
+              {{
+                card_img
+                | image_url: width: 560
+                | image_tag:
+                  class: 'pawly-pet-card__img',
+                  loading: 'lazy',
+                  widths: '240, 360, 560',
+                  sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw',
+                  alt: card_img.alt | default: card_title
+              }}
+            {%- else -%}
+              <span class="pawly-pet-card__icon" aria-hidden="true">
+                {% render 'pawly-icons', name: block.settings.icon, size: 40 %}
+              </span>
+            {%- endif -%}
+          </div>
+
+          <div class="pawly-pet-card__body">
+            <div class="pawly-pet-card__top">
+              <h3 class="pawly-pet-card__title">{{ card_title | escape }}</h3>
+              <span class="pawly-pet-card__arrow" aria-hidden="true">
+                {% render 'pawly-icons', name: 'arrow', size: 16 %}
+              </span>
+            </div>
+
+            {%- if block.settings.subtitle != blank -%}
+              <p class="pawly-pet-card__subtitle">{{ block.settings.subtitle | escape }}</p>
+            {%- endif -%}
+
+            {%- if target_col != blank -%}
+              <p class="pawly-pet-card__count">
+                {{ 'pawly.collection.products_count' | t: count: target_col.all_products_count }}
+              </p>
+            {%- endif -%}
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pawly-pet-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--pawly-color-white);
+    border: var(--pawly-border-thin);
+    border-radius: var(--pawly-radius-card);
+    padding: 0.875rem;
+    color: var(--pawly-color-charcoal);
+    text-decoration: none;
+    height: 100%;
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  }
+
+  .pawly-pet-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--pawly-shadow-card-hover);
+    border-color: var(--pawly-color-primary-active);
+  }
+
+  .pawly-pet-card__media {
+    aspect-ratio: 1 / 1;
+    border-radius: var(--pawly-radius-button);
+    background-color: var(--pawly-color-canvas);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-block-end: 0.875rem;
+  }
+
+  .pawly-pet-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pawly-pet-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+    border-radius: var(--pawly-radius-pill);
+    background-color: var(--pawly-color-primary);
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-pet-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: start;
+  }
+
+  .pawly-pet-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .pawly-pet-card__title {
+    margin: 0;
+    font-size: var(--pawly-text-heading-sm);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .pawly-pet-card__arrow {
+    display: inline-flex;
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-pet-card__subtitle {
+    margin: 0;
+    font-size: var(--pawly-text-label-md);
+    color: var(--pawly-color-dark-secondary);
+  }
+
+  .pawly-pet-card__count {
+    margin: 0.25rem 0 0;
+    font-size: var(--pawly-text-label-sm);
+    font-weight: 600;
+    color: var(--pawly-color-dark-muted);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PAWLY Shop by Pet",
+  "tag": "div",
+  "class": "pawly-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Shop by Pet"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Tailored care for every companion"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Explore essentials organized around your pet's daily routine."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "All collections"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pet_category",
+      "name": "Pet category",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Dogs"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Food, treats, toys & walks"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Fallback icon",
+          "default": "dog",
+          "options": [
+            { "value": "dog", "label": "Dog" },
+            { "value": "cat", "label": "Cat" },
+            { "value": "bird", "label": "Bird" },
+            { "value": "small-pet", "label": "Small Pet" },
+            { "value": "paw", "label": "Paw" }
+          ]
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom image"
+        },
+        {
+          "type": "url",
+          "id": "fallback_url",
+          "label": "Fallback URL (if no collection selected)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWLY Shop by Pet",
+      "blocks": [
+        { "type": "pet_category", "settings": { "title": "Dogs", "subtitle": "Food, treats, collars & beds", "icon": "dog" } },
+        { "type": "pet_category", "settings": { "title": "Cats", "subtitle": "Food, litter, toys & scratchers", "icon": "cat" } },
+        { "type": "pet_category", "settings": { "title": "Birds", "subtitle": "Seeds, cages, perches & feeders", "icon": "bird" } },
+        { "type": "pet_category", "settings": { "title": "Small Pets", "subtitle": "Rabbits, hamsters & habitats", "icon": "small-pet" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

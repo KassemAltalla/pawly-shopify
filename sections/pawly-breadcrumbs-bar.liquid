@@ -1,0 +1,31 @@
+{% comment %}
+  Section contract: PAWLY Breadcrumbs Bar.
+  Renders semantic breadcrumbs inside the PAWLY container on inner templates.
+{% endcomment %}
+
+<div class="pawly-breadcrumbs-bar">
+  <div class="pawly-container">
+    {% render 'pawly-breadcrumbs' %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .pawly-breadcrumbs-bar {
+    background-color: var(--pawly-color-canvas);
+    border-block-end: var(--pawly-border-thin);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PAWLY Breadcrumbs",
+  "tag": "div",
+  "class": "pawly-section-wrapper",
+  "presets": [
+    {
+      "name": "PAWLY Breadcrumbs"
+    }
+  ]
+}
+{% endschema %}
+

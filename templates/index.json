@@ -1,285 +1,304 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */{
+{
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
+    "pawly_hero": {
+      "type": "pawly-hero",
       "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
+        "chip_dogs": {
+          "type": "highlight",
           "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "text_color": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "icon": "dog",
+            "label": "Dogs"
+          }
         },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
+        "chip_cats": {
+          "type": "highlight",
           "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0,0,0,0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
+            "icon": "cat",
+            "label": "Cats"
+          }
+        },
+        "chip_birds": {
+          "type": "highlight",
+          "settings": {
+            "icon": "bird",
+            "label": "Birds"
+          }
+        },
+        "chip_small": {
+          "type": "highlight",
+          "settings": {
+            "icon": "small-pet",
+            "label": "Small Pets"
+          }
         }
       },
       "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
+        "chip_dogs",
+        "chip_cats",
+        "chip_birds",
+        "chip_small"
       ],
-      "name": "t:names.hero",
       "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
-        "media_type_1_mobile": "image",
-        "media_type_2_mobile": "image",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72
+        "eyebrow": "PAWLY.",
+        "heading": "Happier pets. Happier homes.",
+        "subtitle": "Thoughtfully curated food, treats, toys, and everyday care essentials for dogs, cats, birds, and small pets.",
+        "primary_label": "Shop All Essentials",
+        "secondary_label": "Browse Collections"
       }
     },
-    "product_list_fa6P9H": {
-      "type": "product-list",
+    "pawly_shop_by_pet": {
+      "type": "pawly-shop-by-pet",
       "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
+        "pet_dogs": {
+          "type": "pet_category",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "link",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
+            "title": "Dogs",
+            "subtitle": "Food, treats, collars & beds",
+            "icon": "dog"
+          }
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
+        "pet_cats": {
+          "type": "pet_category",
           "settings": {
-            "product_card_gap": 4,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
+            "title": "Cats",
+            "subtitle": "Food, litter, toys & scratchers",
+            "icon": "cat"
+          }
+        },
+        "pet_birds": {
+          "type": "pet_category",
+          "settings": {
+            "title": "Birds",
+            "subtitle": "Seeds, cages, perches & feeders",
+            "icon": "bird"
+          }
+        },
+        "pet_small": {
+          "type": "pet_category",
+          "settings": {
+            "title": "Small Pets",
+            "subtitle": "Rabbits, hamsters & habitats",
+            "icon": "small-pet"
+          }
         }
       },
-      "name": "t:names.product_list",
+      "block_order": [
+        "pet_dogs",
+        "pet_cats",
+        "pet_birds",
+        "pet_small"
+      ],
       "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 8,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "eyebrow": "Shop by Pet",
+        "heading": "Tailored care for every companion",
+        "subtitle": "Explore essentials organized around your pet's daily routine.",
+        "link_label": "All collections"
+      }
+    },
+    "pawly_featured_collections": {
+      "type": "pawly-featured-collections",
+      "settings": {
+        "eyebrow": "Curated Collections",
+        "heading": "Featured Collections",
+        "subtitle": "Browse live collections directly from the store catalog.",
+        "link_label": "View all collections",
+        "fallback_limit": 4
+      }
+    },
+    "pawly_best_sellers": {
+      "type": "pawly-product-showcase",
+      "settings": {
+        "eyebrow": "Popular Picks",
+        "heading": "Best Sellers",
+        "subtitle": "Everyday favorites ready to add to your pet's routine.",
+        "fallback_to_all": true,
+        "products_to_show": 4,
+        "show_vendor": true,
+        "show_quick_add": true,
+        "link_label": "Shop all",
+        "surface_style": "canvas"
+      }
+    },
+    "pawly_pet_selector": {
+      "type": "pawly-pet-selector",
+      "blocks": {
+        "profile_dogs": {
+          "type": "pet_profile",
+          "settings": {
+            "pet_label": "Dogs",
+            "icon": "dog",
+            "panel_heading": "Dog Essentials",
+            "panel_text": "Everyday nutrition, treats, walks, toys, beds, and gentle grooming.",
+            "subcategories": "Dog Food, Treats, Toys, Collars, Beds, Grooming",
+            "cta_label": "Explore Dogs"
+          }
+        },
+        "profile_cats": {
+          "type": "pet_profile",
+          "settings": {
+            "pet_label": "Cats",
+            "icon": "cat",
+            "panel_heading": "Cat Essentials",
+            "panel_text": "Complete feline care from nutrition and litter to scratching posts and play.",
+            "subcategories": "Cat Food, Treats, Litter, Scratchers, Toys, Beds",
+            "cta_label": "Explore Cats"
+          }
+        },
+        "profile_birds": {
+          "type": "pet_profile",
+          "settings": {
+            "pet_label": "Birds",
+            "icon": "bird",
+            "panel_heading": "Bird Essentials",
+            "panel_text": "Seeds, spacious cages, perches, feeders, and daily enrichment.",
+            "subcategories": "Bird Food, Cages, Perches, Feeders, Toys",
+            "cta_label": "Explore Birds"
+          }
+        },
+        "profile_small": {
+          "type": "pet_profile",
+          "settings": {
+            "pet_label": "Small Pets",
+            "icon": "small-pet",
+            "panel_heading": "Small Pet Essentials",
+            "panel_text": "Habitats, bedding, nutrition, and enrichment for rabbits, hamsters, and more.",
+            "subcategories": "Rabbit Supplies, Hamster Supplies, Food, Habitats, Toys",
+            "cta_label": "Explore Small Pets"
+          }
+        }
+      },
+      "block_order": [
+        "profile_dogs",
+        "profile_cats",
+        "profile_birds",
+        "profile_small"
+      ],
+      "settings": {
+        "eyebrow": "Pet Profile",
+        "heading": "Who are you shopping for today?",
+        "subtitle": "Select your companion to explore relevant essentials and quick search shortcuts."
+      }
+    },
+    "pawly_promo_banner": {
+      "type": "pawly-promo-banner",
+      "settings": {
+        "tone": "charcoal",
+        "eyebrow": "Warm Modern Pet Retail",
+        "heading": "Everyday essentials designed around joyful routines",
+        "text": "Discover thoughtfully organized supplies across nutrition, enrichment, rest, and daily care.",
+        "cta_label": "Explore the Store"
+      }
+    },
+    "pawly_featured_brands": {
+      "type": "pawly-featured-brands",
+      "settings": {
+        "eyebrow": "Brands",
+        "heading": "Featured Brands",
+        "subtitle": "Add verified partner brands in the Theme Editor."
+      }
+    },
+    "pawly_why_pawly": {
+      "type": "pawly-why-pawly",
+      "blocks": {
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "icon": "shield",
+            "title": "Curated Quality",
+            "text": "Selected nutrition, toys, and care essentials organized clearly by pet type."
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "icon": "heart",
+            "title": "Pet-First Guidance",
+            "text": "Clear ingredient and usage details whenever provided by the brand."
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Bilingual Experience",
+            "text": "Designed natively for both Arabic and English shoppers across desktop and mobile."
+          }
+        },
+        "pillar_4": {
+          "type": "pillar",
+          "settings": {
+            "icon": "paw",
+            "title": "All Companions Welcome",
+            "text": "Dedicated aisles for dogs, cats, birds, and small pets in one welcoming storefront."
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3",
+        "pillar_4"
+      ],
+      "settings": {
+        "eyebrow": "Why PAWLY",
+        "heading": "Built for pets and the people who care for them",
+        "subtitle": "Warm modern pet retail focused on quality, clarity, and effortless shopping."
+      }
+    },
+    "pawly_new_arrivals": {
+      "type": "pawly-product-showcase",
+      "settings": {
+        "eyebrow": "Just Landed",
+        "heading": "New Arrivals",
+        "subtitle": "Fresh additions to the store catalog.",
+        "fallback_to_all": true,
+        "products_to_show": 4,
+        "show_vendor": true,
+        "show_quick_add": true,
+        "link_label": "View newest",
+        "surface_style": "soft"
+      }
+    },
+    "pawly_pet_journal": {
+      "type": "pawly-pet-journal",
+      "settings": {
+        "eyebrow": "Pet Journal",
+        "heading": "Care guides and everyday tips",
+        "subtitle": "Practical nutrition, play, and grooming reads for pet parents.",
+        "articles_to_show": 3,
+        "link_label": "Read all articles"
+      }
+    },
+    "pawly_testimonials": {
+      "type": "pawly-testimonials",
+      "settings": {
+        "eyebrow": "Community",
+        "heading": "What Pet Parents Say",
+        "subtitle": "Add verified customer feedback in the Theme Editor."
+      }
+    },
+    "pawly_newsletter": {
+      "type": "pawly-newsletter",
+      "settings": {
+        "eyebrow": "Stay in the Loop",
+        "heading": "Join the PAWLY community",
+        "subtitle": "Receive new arrivals, care guides, and store updates directly in your inbox.",
+        "button_label": "Subscribe"
       }
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "pawly_hero",
+    "pawly_shop_by_pet",
+    "pawly_featured_collections",
+    "pawly_best_sellers",
+    "pawly_pet_selector",
+    "pawly_promo_banner",
+    "pawly_featured_brands",
+    "pawly_why_pawly",
+    "pawly_new_arrivals",
+    "pawly_pet_journal",
+    "pawly_testimonials",
+    "pawly_newsletter"
   ]
 }

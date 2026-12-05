@@ -1,0 +1,343 @@
+{% comment %}
+  Section contract: PAWLY Pet Profile Selector.
+  Interactive accessible pill switcher (Dogs, Cats, Birds, Small Pets) that lets shoppers
+  browse curated essentials per pet type from linked Shopify collections.
+{% endcomment %}
+
+<script src="{{ 'pawly-pet-selector.js' | asset_url }}" defer="defer"></script>
+
+<section class="pawly-section pawly-section--soft">
+  <div class="pawly-container">
+    {% render 'pawly-section-heading',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      subtitle: section.settings.subtitle,
+      centered: true
+    %}
+
+    {%- if section.blocks.size > 0 -%}
+      <pawly-pet-selector class="pawly-pet-selector">
+        <div class="pawly-pet-selector__tabs" role="tablist" aria-label="{{ section.settings.heading | escape }}">
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              role="tab"
+              id="pawly-tab-{{ section.id }}-{{ block.id }}"
+              aria-controls="pawly-panel-{{ section.id }}-{{ block.id }}"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              class="pawly-pet-selector__tab"
+              {{ block.shopify_attributes }}
+            >
+              {% render 'pawly-icons', name: block.settings.icon, size: 18 %}
+              <span>{{ block.settings.pet_label | escape }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign tab_collection = block.settings.collection
+            assign tab_url = tab_collection.url | default: block.settings.cta_link | default: routes.all_products_collection_url
+            assign quick_topics = block.settings.subcategories | split: ','
+          -%}
+          <div
+            role="tabpanel"
+            id="pawly-panel-{{ section.id }}-{{ block.id }}"
+            aria-labelledby="pawly-tab-{{ section.id }}-{{ block.id }}"
+            class="pawly-pet-selector__panel"
+            {% unless forloop.first %}hidden{% endunless %}
+          >
+            <div class="pawly-pet-selector__summary">
+              <div>
+                <h3 class="pawly-pet-selector__panel-title">{{ block.settings.panel_heading | default: block.settings.pet_label | escape }}</h3>
+                {%- if block.settings.panel_text != blank -%}
+                  <p class="pawly-pet-selector__panel-text">{{ block.settings.panel_text | escape }}</p>
+                {%- endif -%}
+                {%- if block.settings.subcategories != blank -%}
+                  <ul class="pawly-pet-selector__chips">
+                    {%- for topic in quick_topics -%}
+                      {%- assign clean_topic = topic | strip -%}
+                      {%- if clean_topic != blank -%}
+                        <li>
+                          <a class="pawly-chip" href="{{ routes.search_url }}?q={{ clean_topic | url_encode }}&type=product">
+                            {{ clean_topic | escape }}
+                          </a>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
+
+              <a class="pawly-btn pawly-btn--primary" href="{{ tab_url }}">
+                <span>{{ block.settings.cta_label | default: 'Shop Collection' | escape }}</span>
+                {% render 'pawly-icons', name: 'arrow', size: 16 %}
+              </a>
+            </div>
+
+            {%- if tab_collection != blank and tab_collection.products_count > 0 -%}
+              <div class="pawly-grid">
+                {%- for item in tab_collection.products limit: 4 -%}
+                  {% render 'pawly-product-card', product: item, lazy_load: true %}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </pawly-pet-selector>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .pawly-pet-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .pawly-pet-selector__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+
+  .pawly-pet-selector__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 46px;
+    padding-block: 0.5rem;
+    padding-inline: 1.25rem;
+    border-radius: var(--pawly-radius-pill);
+    border: 1.5px solid var(--pawly-color-border);
+    background-color: var(--pawly-color-white);
+    color: var(--pawly-color-dark-muted);
+    font-family: var(--pawly-font-active);
+    font-size: var(--pawly-text-body-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .pawly-pet-selector__tab:hover {
+    border-color: var(--pawly-color-charcoal);
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-pet-selector__tab[aria-selected='true'] {
+    background-color: var(--pawly-color-charcoal);
+    border-color: var(--pawly-color-charcoal);
+    color: var(--pawly-color-white);
+  }
+
+  .pawly-pet-selector__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .pawly-pet-selector__panel[hidden] {
+    display: none;
+  }
+
+  .pawly-pet-selector__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    background-color: var(--pawly-color-white);
+    border: var(--pawly-border-thin);
+    border-radius: var(--pawly-radius-card);
+    padding: 1.5rem;
+    text-align: start;
+  }
+
+  .pawly-pet-selector__panel-title {
+    margin: 0 0 0.375rem;
+    font-size: var(--pawly-text-heading-sm);
+    font-weight: 700;
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-pet-selector__panel-text {
+    margin: 0;
+    color: var(--pawly-color-dark-secondary);
+    font-size: var(--pawly-text-body-md);
+    max-inline-size: 38rem;
+  }
+
+  .pawly-pet-selector__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pawly-chip {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.375rem;
+    padding-inline: 0.875rem;
+    border-radius: var(--pawly-radius-pill);
+    border: var(--pawly-border-thin);
+    background-color: var(--pawly-color-canvas);
+    color: var(--pawly-color-dark-muted);
+    font-size: var(--pawly-text-label-md);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+
+  .pawly-chip:hover {
+    background-color: var(--pawly-color-primary);
+    border-color: var(--pawly-color-primary);
+    color: var(--pawly-color-charcoal);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PAWLY Pet Selector",
+  "tag": "div",
+  "class": "pawly-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Pet Profile"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Who are you shopping for today?"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Select your companion to explore relevant essentials and quick search shortcuts."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pet_profile",
+      "name": "Pet profile",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "pet_label",
+          "label": "Tab label",
+          "default": "Dogs"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "dog",
+          "options": [
+            { "value": "dog", "label": "Dog" },
+            { "value": "cat", "label": "Cat" },
+            { "value": "bird", "label": "Bird" },
+            { "value": "small-pet", "label": "Small Pet" },
+            { "value": "paw", "label": "Paw" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "panel_heading",
+          "label": "Panel heading",
+          "default": "Dog Care Essentials"
+        },
+        {
+          "type": "textarea",
+          "id": "panel_text",
+          "label": "Panel description",
+          "default": "Nutrition, daily walks, enrichment toys, and cozy rest essentials for dogs of all sizes."
+        },
+        {
+          "type": "text",
+          "id": "subcategories",
+          "label": "Quick search topics (comma-separated)",
+          "default": "Dog Food, Treats, Toys, Collars, Beds, Grooming"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Linked collection"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "CTA label",
+          "default": "Explore Dog Essentials"
+        },
+        {
+          "type": "url",
+          "id": "cta_link",
+          "label": "Fallback CTA link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWLY Pet Selector",
+      "blocks": [
+        {
+          "type": "pet_profile",
+          "settings": {
+            "pet_label": "Dogs",
+            "icon": "dog",
+            "panel_heading": "Dog Essentials",
+            "panel_text": "Everyday nutrition, treats, walks, toys, beds, and gentle grooming.",
+            "subcategories": "Dog Food, Treats, Toys, Collars, Beds, Grooming",
+            "cta_label": "Explore Dogs"
+          }
+        },
+        {
+          "type": "pet_profile",
+          "settings": {
+            "pet_label": "Cats",
+            "icon": "cat",
+            "panel_heading": "Cat Essentials",
+            "panel_text": "Complete feline care from nutrition and litter to scratching posts and play.",
+            "subcategories": "Cat Food, Treats, Litter, Scratchers, Toys, Beds",
+            "cta_label": "Explore Cats"
+          }
+        },
+        {
+          "type": "pet_profile",
+          "settings": {
+            "pet_label": "Birds",
+            "icon": "bird",
+            "panel_heading": "Bird Essentials",
+            "panel_text": "Seeds, spacious cages, perches, feeders, and daily enrichment.",
+            "subcategories": "Bird Food, Cages, Perches, Feeders, Toys",
+            "cta_label": "Explore Birds"
+          }
+        },
+        {
+          "type": "pet_profile",
+          "settings": {
+            "pet_label": "Small Pets",
+            "icon": "small-pet",
+            "panel_heading": "Small Pet Essentials",
+            "panel_text": "Habitats, bedding, nutrition, and enrichment for rabbits, hamsters, and more.",
+            "subcategories": "Rabbit Supplies, Hamster Supplies, Food, Habitats, Toys",
+            "cta_label": "Explore Small Pets"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

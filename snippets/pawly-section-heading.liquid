@@ -1,0 +1,42 @@
+{%- doc -%}
+  Renders a consistent PAWLY section header with optional eyebrow pill, heading, subtitle, and action link.
+
+  @param {string} [eyebrow] - Short category or accent pill text
+  @param {string} heading - Main section heading text
+  @param {string} [heading_tag] - HTML heading tag (default: 'h2')
+  @param {string} [subtitle] - Optional supporting description
+  @param {string} [link_label] - Optional CTA link text
+  @param {string} [link_url] - Optional CTA URL
+  @param {boolean} [centered] - Centers the header when true
+
+  @example
+  {% render 'pawly-section-heading', eyebrow: 'Essentials', heading: 'Best Sellers', link_label: 'View all', link_url: collections.all.url %}
+{%- enddoc -%}
+
+{%- liquid
+  assign tag = heading_tag | default: 'h2'
+-%}
+
+{%- if eyebrow != blank or heading != blank or subtitle != blank or link_label != blank -%}
+  <div class="pawly-section-header{% if centered %} pawly-section-header--center{% endif %}">
+    <div class="pawly-section-header__copy">
+      {%- if eyebrow != blank -%}
+        <span class="pawly-eyebrow">{{ eyebrow | escape }}</span>
+      {%- endif -%}
+      {%- if heading != blank -%}
+        <{{ tag }} class="pawly-section-title">{{ heading | escape }}</{{ tag }}>
+      {%- endif -%}
+      {%- if subtitle != blank -%}
+        <p class="pawly-section-subtitle">{{ subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if link_label != blank and link_url != blank -%}
+      <a class="pawly-link-arrow" href="{{ link_url }}">
+        <span>{{ link_label | escape }}</span>
+        {% render 'pawly-icons', name: 'arrow', size: 16 %}
+      </a>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+

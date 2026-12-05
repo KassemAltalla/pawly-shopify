@@ -1,0 +1,194 @@
+{% comment %}
+  Section contract: PAWLY Newsletter.
+  Native Shopify customer newsletter signup form with accessible labels and authentic
+  Shopify posted_successfully? and errors feedback states.
+{% endcomment %}
+
+<section class="pawly-section">
+  <div class="pawly-container">
+    <div class="pawly-newsletter">
+      <div class="pawly-newsletter__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="pawly-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        <h2 class="pawly-newsletter__title">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="pawly-newsletter__subtitle">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="pawly-newsletter__form-wrap">
+        {%- form 'customer', id: 'pawly-newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+
+          {%- if form.posted_successfully? -%}
+            <p class="pawly-newsletter__status pawly-newsletter__status--success" role="status" tabindex="-1">
+              {% render 'pawly-icons', name: 'check', size: 18 %}
+              <span>{{ 'pawly.newsletter.success' | t }}</span>
+            </p>
+          {%- endif -%}
+
+          {%- if form.errors -%}
+            <div class="pawly-newsletter__status pawly-newsletter__status--error" role="alert">
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+
+          <div class="pawly-newsletter__controls">
+            <label class="visually-hidden" for="pawly-newsletter-email-{{ section.id }}">
+              {{ 'pawly.newsletter.email_label' | t }}
+            </label>
+            <input
+              id="pawly-newsletter-email-{{ section.id }}"
+              class="pawly-newsletter__input"
+              type="email"
+              name="contact[email]"
+              value="{{ form.email }}"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="off"
+              required
+              placeholder="{{ 'pawly.newsletter.email_placeholder' | t }}"
+              {% if form.errors %}aria-invalid="true"{% endif %}
+            >
+            <button type="submit" class="pawly-btn pawly-btn--primary">
+              {{ section.settings.button_label | escape }}
+            </button>
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pawly-newsletter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+    background-color: var(--pawly-color-white);
+    border: var(--pawly-border-thin);
+    border-radius: var(--pawly-radius-card-lg);
+    padding: 2rem 1.5rem;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .pawly-newsletter {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      padding: 3rem;
+    }
+  }
+
+  .pawly-newsletter__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    text-align: start;
+  }
+
+  .pawly-newsletter__title {
+    margin: 0;
+    font-size: var(--pawly-text-section);
+    font-weight: 700;
+    line-height: var(--pawly-leading-section);
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-newsletter__subtitle {
+    margin: 0;
+    color: var(--pawly-color-dark-secondary);
+    font-size: var(--pawly-text-body-md);
+  }
+
+  .pawly-newsletter__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  @media screen and (min-width: 640px) {
+    .pawly-newsletter__controls {
+      flex-direction: row;
+    }
+  }
+
+  .pawly-newsletter__input {
+    flex: 1 1 auto;
+    min-block-size: 48px;
+    padding-inline: 1rem;
+    border-radius: var(--pawly-radius-control);
+    border: var(--pawly-border-control);
+    background-color: var(--pawly-color-white);
+    color: var(--pawly-color-charcoal);
+    font-family: var(--pawly-font-active);
+    font-size: var(--pawly-text-body-md);
+  }
+
+  .pawly-newsletter__input::placeholder {
+    color: var(--pawly-color-gray-neutral);
+  }
+
+  .pawly-newsletter__status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--pawly-radius-control);
+    margin: 0 0 0.875rem;
+    font-size: var(--pawly-text-label-md);
+    font-weight: 600;
+  }
+
+  .pawly-newsletter__status--success {
+    background-color: var(--pawly-color-soft-surface);
+    color: var(--pawly-color-charcoal);
+    border: var(--pawly-border-thin);
+  }
+
+  .pawly-newsletter__status--error {
+    background-color: var(--pawly-color-error-surface);
+    color: var(--pawly-color-error-text);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PAWLY Newsletter",
+  "tag": "div",
+  "class": "pawly-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Stay in the Loop"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join the PAWLY community"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Receive new arrivals, care guides, and store updates directly in your inbox."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Submit button label",
+      "default": "Subscribe"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWLY Newsletter"
+    }
+  ]
+}
+{% endschema %}
+

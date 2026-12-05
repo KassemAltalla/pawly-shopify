@@ -1,0 +1,190 @@
+{% comment %}
+  Section contract: PAWLY Promotional Banner.
+  Merchant-configurable campaign spotlight with high-contrast charcoal surface and sunny yellow CTA.
+  Avoids fabricated promotional claims by defaulting to neutral brand messaging until configured.
+{% endcomment %}
+
+<section class="pawly-section">
+  <div class="pawly-container">
+    <div class="pawly-promo{% if section.settings.tone == 'soft' %} pawly-promo--soft{% endif %}">
+      <div class="pawly-promo__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="pawly-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="pawly-promo__title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <p class="pawly-promo__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.cta_label != blank -%}
+          <div class="pawly-promo__actions">
+            <a
+              class="pawly-btn pawly-btn--primary"
+              href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}"
+            >
+              <span>{{ section.settings.cta_label | escape }}</span>
+              {% render 'pawly-icons', name: 'arrow', size: 18 %}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.image != blank -%}
+        <div class="pawly-promo__media">
+          {{
+            section.settings.image
+            | image_url: width: 900
+            | image_tag:
+              class: 'pawly-promo__img',
+              loading: 'lazy',
+              widths: '360, 540, 720, 900',
+              sizes: '(min-width: 1024px) 42vw, 100vw',
+              alt: section.settings.image.alt | default: section.settings.heading
+          }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pawly-promo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    background-color: var(--pawly-color-charcoal);
+    color: var(--pawly-color-white);
+    border-radius: var(--pawly-radius-card-lg);
+    padding: 2rem 1.5rem;
+    overflow: hidden;
+  }
+
+  @media screen and (min-width: 768px) {
+    .pawly-promo {
+      padding: 3rem;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .pawly-promo {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      padding: 3.5rem;
+    }
+  }
+
+  .pawly-promo--soft {
+    background-color: var(--pawly-color-soft-surface);
+    color: var(--pawly-color-charcoal);
+    border: var(--pawly-border-thin);
+  }
+
+  .pawly-promo__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: start;
+  }
+
+  .pawly-promo__title {
+    margin: 0;
+    color: inherit;
+    font-size: var(--pawly-text-section);
+    font-weight: 700;
+    line-height: var(--pawly-leading-section);
+    letter-spacing: var(--pawly-tracking-section);
+  }
+
+  .pawly-promo__text {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: var(--pawly-text-body-lg);
+    line-height: var(--pawly-leading-body-lg);
+    max-inline-size: 36rem;
+  }
+
+  .pawly-promo--soft .pawly-promo__text {
+    color: var(--pawly-color-dark-secondary);
+  }
+
+  .pawly-promo__actions {
+    padding-block-start: 0.5rem;
+  }
+
+  .pawly-promo__media {
+    border-radius: var(--pawly-radius-card);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+
+  .pawly-promo__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PAWLY Promotional Banner",
+  "tag": "div",
+  "class": "pawly-section-wrapper",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Banner style",
+      "default": "charcoal",
+      "options": [
+        { "value": "charcoal", "label": "Charcoal contrast" },
+        { "value": "soft", "label": "Soft warm surface" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Curated Selection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Everyday essentials designed around joyful routines"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "Configure this spotlight in the Theme Editor to highlight seasonal collections or active store offers."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Explore the Store"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Optional campaign image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWLY Promotional Banner"
+    }
+  ]
+}
+{% endschema %}
+

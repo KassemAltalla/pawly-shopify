@@ -1,0 +1,134 @@
+{
+  "sections": {
+    "pawly_breadcrumbs": {
+      "type": "pawly-breadcrumbs-bar",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "title": {
+          "type": "text",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "content": {
+          "type": "text",
+          "settings": {
+            "text": "{{ closest.page.content }}",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "content"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "gap": 24,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 24
+      }
+    },
+    "pawly_why": {
+      "type": "pawly-why-pawly",
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "icon": "shield",
+            "title": "Curated Quality",
+            "text": "Selected nutrition, toys, and care essentials organized clearly by pet type."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "icon": "heart",
+            "title": "Pet-First Guidance",
+            "text": "Clear ingredient and usage details whenever provided by the brand."
+          }
+        },
+        "p3": {
+          "type": "pillar",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Bilingual Experience",
+            "text": "Designed natively for both Arabic and English shoppers across desktop and mobile."
+          }
+        },
+        "p4": {
+          "type": "pillar",
+          "settings": {
+            "icon": "paw",
+            "title": "All Companions Welcome",
+            "text": "Dedicated aisles for dogs, cats, birds, and small pets in one welcoming storefront."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "eyebrow": "Our Philosophy",
+        "heading": "Warm Modern Pet Retail",
+        "subtitle": "Happier pets. Happier homes."
+      }
+    },
+    "pawly_newsletter": {
+      "type": "pawly-newsletter",
+      "settings": {
+        "eyebrow": "Stay in the Loop",
+        "heading": "Join the PAWLY community",
+        "subtitle": "Receive new arrivals, care guides, and store updates directly in your inbox.",
+        "button_label": "Subscribe"
+      }
+    }
+  },
+  "order": [
+    "pawly_breadcrumbs",
+    "main",
+    "pawly_why",
+    "pawly_newsletter"
+  ]
+}
+
