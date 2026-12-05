@@ -76,6 +76,14 @@
             <span class="pawly-breadcrumbs__sep" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 14 %}</span>
             <span class="pawly-breadcrumbs__current">{{ 'content.search_results_resource_collections' | t }}</span>
           </li>
+
+        {%- else -%}
+          {%- if request.page_type == 'policy' -%}
+            <li class="pawly-breadcrumbs__item" aria-current="page">
+              <span class="pawly-breadcrumbs__sep" aria-hidden="true">{% render 'pawly-icons', name: 'chevron', size: 14 %}</span>
+              <span class="pawly-breadcrumbs__current"><bdi>{{ page_title | escape }}</bdi></span>
+            </li>
+          {%- endif -%}
       {%- endcase -%}
     </ol>
   </nav>

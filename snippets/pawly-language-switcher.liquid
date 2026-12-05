@@ -1,0 +1,91 @@
+{%- doc -%}
+  PAWLY Globe Language Switcher Dropdown.
+  Uses Shopify's native localization form, localization.available_languages, and localization.language.
+  Preserves current page path automatically on language switch.
+
+  @param {string} [id_suffix] - Unique suffix for ARIA IDs and form ID
+
+  @example
+  {% render 'pawly-language-switcher', id_suffix: section.id %}
+{%- enddoc -%}
+
+{%- if localization.available_languages.size > 1 -%}
+  {%- liquid
+    assign suffix = id_suffix | default: 'header'
+    assign menu_id = 'pawly-lang-menu-' | append: suffix
+    assign form_id = 'pawly-lang-form-' | append: suffix
+  -%}
+
+  <script src="{{ 'pawly-language-switcher.js' | asset_url }}" defer="defer"></script>
+
+  <pawly-language-switcher class="pawly-lang">
+    <button
+      type="button"
+      class="pawly-lang__trigger"
+      data-pawly-lang-trigger
+      aria-label="{{ 'pawly.localization.choose_language' | t }}"
+      aria-expanded="false"
+      aria-controls="{{ menu_id }}"
+      aria-haspopup="menu"
+    >
+      {% render 'pawly-icons', name: 'globe', size: 20 %}
+      <span class="pawly-lang__trigger-code" aria-hidden="true">
+        {{- localization.language.iso_code | upcase -}}
+      </span>
+    </button>
+
+    <div
+      id="{{ menu_id }}"
+      class="pawly-lang__dropdown"
+      data-pawly-lang-menu
+      role="menu"
+      aria-label="{{ 'pawly.localization.choose_language' | t }}"
+      hidden
+    >
+      {%- form 'localization', id: form_id, class: 'pawly-lang__form' -%}
+        <input
+          type="hidden"
+          name="locale_code"
+          value="{{ localization.language.iso_code }}"
+          data-pawly-lang-input
+        >
+        <ul class="pawly-lang__list" role="none">
+          {%- for language in localization.available_languages -%}
+            {%- liquid
+              assign is_current = false
+              if language.iso_code == localization.language.iso_code
+                assign is_current = true
+              endif
+            -%}
+            <li class="pawly-lang__item" role="none">
+              <button
+                type="submit"
+                name="locale_code"
+                value="{{ language.iso_code }}"
+                data-pawly-lang-option
+                role="menuitemradio"
+                aria-checked="{% if is_current %}true{% else %}false{% endif %}"
+                class="pawly-lang__option{% if is_current %} is-active{% endif %}"
+                lang="{{ language.iso_code }}"
+                hreflang="{{ language.iso_code }}"
+                {% if is_current %}aria-current="true"{% endif %}
+              >
+                <span class="pawly-lang__option-name">
+                  <bdi>{{ language.endonym_name | capitalize }}</bdi>
+                </span>
+                <span class="pawly-lang__option-meta">
+                  <span class="pawly-lang__option-code">{{ language.iso_code | upcase }}</span>
+                  {%- if is_current -%}
+                    <span class="pawly-lang__check" aria-hidden="true">
+                      {% render 'pawly-icons', name: 'check', size: 15 %}
+                    </span>
+                  {%- endif -%}
+                </span>
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endform -%}
+    </div>
+  </pawly-language-switcher>
+{%- endif -%}

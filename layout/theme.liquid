@@ -154,6 +154,13 @@
         data-product-transition="{{ settings.transition_to_main_product }}"
         data-template="{{ template }}"
       >
+        {%- if request.page_type == 'policy' -%}
+          <div class="pawly-breadcrumbs-bar">
+            <div class="pawly-container">
+              {% render 'pawly-breadcrumbs' %}
+            </div>
+          </div>
+        {%- endif -%}
         {{ content_for_layout }}
       </main>
 

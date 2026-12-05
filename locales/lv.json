@@ -395,8 +395,45 @@
     "localization": {
       "currency_symbol": "SAR",
       "switch_language": "Switch language",
+      "choose_language": "Choose language",
       "language_en": "English",
       "language_ar": "العربية"
+    },
+    "footer": {
+      "subscribe": "Subscribe",
+      "social_heading": "Social links",
+      "all_collections": "All collections",
+      "search": "Search",
+      "policies_pending": "Store policies will appear here once configured in Shopify Admin.",
+      "rights": "All rights reserved."
+    },
+    "legal": {
+      "eyebrow": "Legal & Policies",
+      "empty_title": "Policy not configured yet",
+      "empty_text": "Add this policy in Shopify Admin under Settings > Policies to display it here.",
+      "other_policies": "Store policies"
+    },
+    "faq": {
+      "categories_label": "FAQ categories",
+      "cat_orders": "Orders",
+      "cat_products": "Products",
+      "cat_shipping": "Shipping",
+      "cat_returns": "Returns & Refunds",
+      "cat_payments": "Payments",
+      "cat_account": "Account",
+      "cat_general": "General"
+    },
+    "blog": {
+      "eyebrow": "Pet Journal",
+      "topics": "Blog topics",
+      "all_topics": "All topics",
+      "back_to_blog": "Back to {{ blog_title }}"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "page_of": "Page {{ current }} of {{ total }}"
     },
     "categories": {
       "dogs": "Dogs",

@@ -1,0 +1,189 @@
+{% comment %}
+  Section contract: PAWLY Legal Policy Page.
+  Renders native Shopify policy content from shop.policies (privacy, terms, refund, shipping)
+  or falls back to page.content with consistent editorial framing and graceful empty states.
+  Never fabricates legal text, delivery windows, or refund guarantees.
+{% endcomment %}
+
+{%- liquid
+  assign selected_policy = blank
+  case section.settings.policy_source
+    when 'privacy'
+      assign selected_policy = shop.privacy_policy
+    when 'terms'
+      assign selected_policy = shop.terms_of_service
+    when 'refund'
+      assign selected_policy = shop.refund_policy
+    when 'shipping'
+      assign selected_policy = shop.shipping_policy
+  endcase
+
+  assign display_title = page.title
+  if selected_policy != blank and selected_policy.title != blank
+    assign display_title = selected_policy.title
+  endif
+
+  assign display_body = page.content
+  if selected_policy != blank and selected_policy.body != blank
+    assign display_body = selected_policy.body
+  endif
+-%}
+
+<section class="pawly-section">
+  <div class="pawly-container">
+    <article class="pawly-policy-card">
+      <header class="pawly-policy-card__header">
+        <span class="pawly-eyebrow">
+          {% render 'pawly-icons', name: 'file', size: 14 %}
+          <span>{{ 'pawly.legal.eyebrow' | t }}</span>
+        </span>
+        <h1 class="pawly-policy-card__title"><bdi>{{ display_title | default: section.settings.fallback_title | escape }}</bdi></h1>
+        {%- if section.settings.intro_text != blank -%}
+          <p class="pawly-policy-card__intro">{{ section.settings.intro_text | escape }}</p>
+        {%- endif -%}
+      </header>
+
+      {%- if display_body != blank -%}
+        <div class="pawly-policy-card__body rte">
+          {{ display_body }}
+        </div>
+      {%- else -%}
+        <div class="pawly-empty-state">
+          <h2 class="pawly-empty-state__title">{{ 'pawly.legal.empty_title' | t }}</h2>
+          <p class="pawly-empty-state__text">{{ 'pawly.legal.empty_text' | t }}</p>
+        </div>
+      {%- endif -%}
+
+      {%- if shop.policies.size > 0 -%}
+        <nav class="pawly-policy-card__nav" aria-label="{{ 'pawly.legal.other_policies' | t }}">
+          <span class="pawly-policy-card__nav-label">{{ 'pawly.legal.other_policies' | t }}</span>
+          <ul class="pawly-policy-card__nav-list">
+            {%- for policy in shop.policies -%}
+              {%- if policy != blank -%}
+                <li>
+                  <a class="pawly-chip" href="{{ policy.url }}"><bdi>{{ policy.title | escape }}</bdi></a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </article>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pawly-policy-card {
+    max-inline-size: 54rem;
+    margin-inline: auto;
+    background-color: var(--pawly-color-white);
+    border: var(--pawly-border-thin);
+    border-radius: var(--pawly-radius-card-lg);
+    padding: 1.75rem 1.25rem;
+    text-align: start;
+  }
+
+  @media screen and (min-width: 768px) {
+    .pawly-policy-card {
+      padding: 3rem;
+    }
+  }
+
+  .pawly-policy-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-block-end: 1.75rem;
+    margin-block-end: 1.75rem;
+    border-block-end: var(--pawly-border-thin);
+  }
+
+  .pawly-policy-card__title {
+    margin: 0;
+    font-size: var(--pawly-text-section);
+    font-weight: 700;
+    line-height: var(--pawly-leading-section);
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-policy-card__intro {
+    margin: 0;
+    font-size: var(--pawly-text-body-md);
+    color: var(--pawly-color-dark-secondary);
+  }
+
+  .pawly-policy-card__body {
+    font-size: var(--pawly-text-body-md);
+    line-height: 1.75;
+    color: var(--pawly-color-dark-secondary);
+  }
+
+  .pawly-policy-card__body h2,
+  .pawly-policy-card__body h3 {
+    color: var(--pawly-color-charcoal);
+    margin-block: 1.5rem 0.625rem;
+  }
+
+  .pawly-policy-card__nav {
+    margin-block-start: 2.5rem;
+    padding-block-start: 1.5rem;
+    border-block-start: var(--pawly-border-thin);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .pawly-policy-card__nav-label {
+    font-size: var(--pawly-text-label-md);
+    font-weight: 700;
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-policy-card__nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PAWLY Legal Policy",
+  "tag": "div",
+  "class": "pawly-section-wrapper",
+  "settings": [
+    {
+      "type": "select",
+      "id": "policy_source",
+      "label": "Policy source",
+      "default": "page",
+      "options": [
+        { "value": "page", "label": "Page content (default)" },
+        { "value": "privacy", "label": "Shopify Privacy Policy" },
+        { "value": "terms", "label": "Shopify Terms of Service" },
+        { "value": "refund", "label": "Shopify Refund Policy" },
+        { "value": "shipping", "label": "Shopify Shipping Policy" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "fallback_title",
+      "label": "Fallback title",
+      "default": "Store Policy"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_text",
+      "label": "Optional introductory note"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWLY Legal Policy"
+    }
+  ]
+}
+{% endschema %}

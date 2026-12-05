@@ -1,14 +1,29 @@
 {% comment %}
-  Section contract: PAWLY FAQ Accordion.
-  Uses native HTML <details>/<summary> for zero-JS accessible disclosure.
-  Used on Collection pages and the dedicated FAQ page template.
+  Section contract: PAWLY Categorized FAQ Accordion.
+  Supports grouped FAQ categories (Orders, Products, Shipping, Returns & Refunds, Payments, Account)
+  using native HTML <details>/<summary> for accessible zero-JS disclosure and category anchor jump pills.
 {% endcomment %}
 
 {%- liquid
   assign valid_faqs = 0
+  assign active_categories = ''
   for block in section.blocks
     if block.settings.question != blank and block.settings.answer != blank
       assign valid_faqs = valid_faqs | plus: 1
+      assign cat_key = block.settings.category | default: 'general'
+      assign cat_token = '|' | append: cat_key | append: '|'
+      unless active_categories contains cat_token
+        assign active_categories = active_categories | append: cat_token
+      endunless
+    endif
+  endfor
+
+  assign category_order = 'orders,products,shipping,returns,payments,account,general' | split: ','
+  assign category_count = 0
+  for c in category_order
+    assign token = '|' | append: c | append: '|'
+    if active_categories contains token
+      assign category_count = category_count | plus: 1
     endif
   endfor
 -%}
@@ -16,31 +31,92 @@
 {%- if valid_faqs > 0 or request.design_mode -%}
   <section class="pawly-section pawly-section--surface">
     <div class="pawly-container">
-      {% render 'pawly-section-heading',
-        eyebrow: section.settings.eyebrow,
-        heading: section.settings.heading,
-        subtitle: section.settings.subtitle,
-        centered: false
-      %}
+      {%- if section.settings.use_h1 -%}
+        <div class="pawly-section-header">
+          <div class="pawly-section-header__copy">
+            {%- if section.settings.eyebrow != blank -%}
+              <span class="pawly-eyebrow">
+                {% render 'pawly-icons', name: 'help', size: 14 %}
+                <span>{{ section.settings.eyebrow | escape }}</span>
+              </span>
+            {%- endif -%}
+            <h1 class="pawly-section-title">{{ section.settings.heading | default: page.title | escape }}</h1>
+            {%- if section.settings.subtitle != blank -%}
+              <p class="pawly-section-subtitle">{{ section.settings.subtitle | escape }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- else -%}
+        {% render 'pawly-section-heading',
+          eyebrow: section.settings.eyebrow,
+          heading: section.settings.heading,
+          subtitle: section.settings.subtitle,
+          centered: false
+        %}
+      {%- endif -%}
 
       {%- if valid_faqs > 0 -%}
-        <div class="pawly-faq-list">
-          {%- for block in section.blocks -%}
-            {%- if block.settings.question != blank and block.settings.answer != blank -%}
-              <details class="pawly-faq-item" {{ block.shopify_attributes }}>
-                <summary class="pawly-faq-item__summary">
-                  <span>{{ block.settings.question | escape }}</span>
-                  <span class="pawly-faq-item__chevron" aria-hidden="true">
-                    {% render 'pawly-icons', name: 'chevron', size: 18 %}
-                  </span>
-                </summary>
-                <div class="pawly-faq-item__body rte">
-                  {{ block.settings.answer }}
+        {%- if section.settings.group_by_category and category_count > 1 -%}
+          <nav class="pawly-faq-cats" aria-label="{{ 'pawly.faq.categories_label' | t }}">
+            {%- for cat in category_order -%}
+              {%- assign token = '|' | append: cat | append: '|' -%}
+              {%- if active_categories contains token -%}
+                {%- assign label_key = 'pawly.faq.cat_' | append: cat -%}
+                <a class="pawly-chip" href="#pawly-faq-{{ section.id }}-{{ cat }}">
+                  {{ label_key | t }}
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </nav>
+
+          <div class="pawly-faq-groups">
+            {%- for cat in category_order -%}
+              {%- assign token = '|' | append: cat | append: '|' -%}
+              {%- if active_categories contains token -%}
+                {%- assign label_key = 'pawly.faq.cat_' | append: cat -%}
+                <div class="pawly-faq-group" id="pawly-faq-{{ section.id }}-{{ cat }}">
+                  <h2 class="pawly-faq-group__title">{{ label_key | t }}</h2>
+                  <div class="pawly-faq-list">
+                    {%- for block in section.blocks -%}
+                      {%- assign block_cat = block.settings.category | default: 'general' -%}
+                      {%- if block_cat == cat and block.settings.question != blank and block.settings.answer != blank -%}
+                        <details class="pawly-faq-item" {{ block.shopify_attributes }}>
+                          <summary class="pawly-faq-item__summary">
+                            <span>{{ block.settings.question | escape }}</span>
+                            <span class="pawly-faq-item__chevron" aria-hidden="true">
+                              {% render 'pawly-icons', name: 'chevron', size: 18 %}
+                            </span>
+                          </summary>
+                          <div class="pawly-faq-item__body rte">
+                            {{ block.settings.answer }}
+                          </div>
+                        </details>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
                 </div>
-              </details>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <div class="pawly-faq-list">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.question != blank and block.settings.answer != blank -%}
+                <details class="pawly-faq-item" {{ block.shopify_attributes }}>
+                  <summary class="pawly-faq-item__summary">
+                    <span>{{ block.settings.question | escape }}</span>
+                    <span class="pawly-faq-item__chevron" aria-hidden="true">
+                      {% render 'pawly-icons', name: 'chevron', size: 18 %}
+                    </span>
+                  </summary>
+                  <div class="pawly-faq-item__body rte">
+                    {{ block.settings.answer }}
+                  </div>
+                </details>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
       {%- elsif request.design_mode -%}
         <div class="pawly-empty-state">
           <h3 class="pawly-empty-state__title">{{ 'pawly.empty.faq_title' | t }}</h3>
@@ -52,11 +128,37 @@
 {%- endif -%}
 
 {% stylesheet %}
+  .pawly-faq-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-end: 2rem;
+  }
+
+  .pawly-faq-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    max-inline-size: 54rem;
+  }
+
+  .pawly-faq-group {
+    scroll-margin-top: 6rem;
+    text-align: start;
+  }
+
+  .pawly-faq-group__title {
+    margin: 0 0 0.875rem;
+    font-size: var(--pawly-text-heading-sm);
+    font-weight: 700;
+    color: var(--pawly-color-charcoal);
+  }
+
   .pawly-faq-list {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    max-inline-size: 52rem;
+    max-inline-size: 54rem;
   }
 
   .pawly-faq-item {
@@ -119,6 +221,18 @@
   "class": "pawly-section-wrapper",
   "settings": [
     {
+      "type": "checkbox",
+      "id": "use_h1",
+      "label": "Use H1 heading (for dedicated FAQ page)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "group_by_category",
+      "label": "Group questions by category",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow",
@@ -140,8 +254,23 @@
     {
       "type": "faq_item",
       "name": "Question",
-      "limit": 12,
+      "limit": 24,
       "settings": [
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Category",
+          "default": "orders",
+          "options": [
+            { "value": "orders", "label": "Orders" },
+            { "value": "products", "label": "Products" },
+            { "value": "shipping", "label": "Shipping" },
+            { "value": "returns", "label": "Returns & Refunds" },
+            { "value": "payments", "label": "Payments" },
+            { "value": "account", "label": "Account" },
+            { "value": "general", "label": "General" }
+          ]
+        },
         {
           "type": "text",
           "id": "question",
@@ -162,4 +291,3 @@
   ]
 }
 {% endschema %}
-

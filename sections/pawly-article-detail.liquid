@@ -1,0 +1,311 @@
+{% comment %}
+  Section contract: PAWLY Article Detail.
+  Renders editorial article header, tags, author/date, featured image, RTL-safe rich text body,
+  back-to-blog link, and related articles from the same Shopify blog when available.
+{% endcomment %}
+
+<article class="pawly-section">
+  <div class="pawly-container">
+    <div class="pawly-article">
+      <header class="pawly-article__header">
+        {%- if article.tags.size > 0 -%}
+          <div class="pawly-article__tags">
+            {%- for tag in article.tags -%}
+              <a class="pawly-chip" href="{{ blog.url }}/tagged/{{ tag | handle }}">
+                <bdi>{{ tag | escape }}</bdi>
+              </a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <h1 class="pawly-article__title"><bdi>{{ article.title | escape }}</bdi></h1>
+
+        {%- if article.excerpt != blank -%}
+          <div class="pawly-article__excerpt rte">
+            {{ article.excerpt }}
+          </div>
+        {%- endif -%}
+
+        <div class="pawly-article__meta">
+          <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+            {{ article.published_at | date: format: 'abbreviated_date' }}
+          </time>
+          {%- if section.settings.show_author and article.author != blank -%}
+            <span>&middot;</span>
+            <span><bdi>{{ article.author | escape }}</bdi></span>
+          {%- endif -%}
+        </div>
+      </header>
+
+      {%- if article.image != blank -%}
+        <div class="pawly-article__media">
+          {{
+            article.image
+            | image_url: width: 1200
+            | image_tag:
+              class: 'pawly-article__img',
+              loading: 'eager',
+              fetchpriority: 'high',
+              widths: '480, 760, 1200',
+              sizes: '(min-width: 1024px) 840px, 100vw',
+              alt: article.image.alt | default: article.title
+          }}
+        </div>
+      {%- endif -%}
+
+      <div class="pawly-article__content rte">
+        {{ article.content }}
+      </div>
+
+      <footer class="pawly-article__footer">
+        <a class="pawly-btn pawly-btn--outline pawly-btn--sm" href="{{ blog.url }}">
+          {{ 'pawly.blog.back_to_blog' | t: blog_title: blog.title }}
+        </a>
+      </footer>
+    </div>
+
+    {%- if section.settings.show_related and blog.articles_count > 1 -%}
+      {%- assign related_count = 0 -%}
+      {%- capture related_cards -%}
+        {%- for post in blog.articles -%}
+          {%- if post.id != article.id and related_count < 3 -%}
+            {%- assign related_count = related_count | plus: 1 -%}
+            <article class="pawly-related-card">
+              <a class="pawly-related-card__media" href="{{ post.url }}" aria-label="{{ post.title | escape }}">
+                {%- if post.image != blank -%}
+                  {{
+                    post.image
+                    | image_url: width: 640
+                    | image_tag:
+                      class: 'pawly-related-card__img',
+                      loading: 'lazy',
+                      widths: '320, 480, 640',
+                      sizes: '(min-width: 1024px) 33vw, 100vw',
+                      alt: post.image.alt | default: post.title
+                  }}
+                {%- else -%}
+                  <span class="pawly-related-card__placeholder" aria-hidden="true">
+                    {% render 'pawly-icons', name: 'paw', size: 28 %}
+                  </span>
+                {%- endif -%}
+              </a>
+              <div class="pawly-related-card__body">
+                <time class="pawly-related-card__date" datetime="{{ post.published_at | date: '%Y-%m-%d' }}">
+                  {{ post.published_at | date: format: 'abbreviated_date' }}
+                </time>
+                <h3 class="pawly-related-card__title">
+                  <a href="{{ post.url }}"><bdi>{{ post.title | escape }}</bdi></a>
+                </h3>
+                <a class="pawly-link-arrow" href="{{ post.url }}">
+                  <span>{{ 'pawly.journal.read_more' | t }}</span>
+                  {% render 'pawly-icons', name: 'arrow', size: 14 %}
+                </a>
+              </div>
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+
+      {%- if related_count > 0 -%}
+        <section class="pawly-article-related">
+          {% render 'pawly-section-heading',
+            eyebrow: section.settings.related_eyebrow,
+            heading: section.settings.related_heading
+          %}
+          <div class="pawly-grid--3">
+            {{ related_cards }}
+          </div>
+        </section>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</article>
+
+{% stylesheet %}
+  .pawly-article {
+    max-inline-size: 52rem;
+    margin-inline: auto;
+    background-color: var(--pawly-color-white);
+    border: var(--pawly-border-thin);
+    border-radius: var(--pawly-radius-card-lg);
+    padding: 1.75rem 1.25rem;
+    text-align: start;
+  }
+
+  @media screen and (min-width: 768px) {
+    .pawly-article {
+      padding: 3rem;
+    }
+  }
+
+  .pawly-article__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin-block-end: 1.75rem;
+  }
+
+  .pawly-article__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pawly-article__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.22;
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-article__excerpt {
+    font-size: var(--pawly-text-body-lg);
+    line-height: var(--pawly-leading-body-lg);
+    color: var(--pawly-color-dark-secondary);
+  }
+
+  .pawly-article__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--pawly-text-label-md);
+    font-weight: 600;
+    color: var(--pawly-color-dark-muted);
+  }
+
+  .pawly-article__media {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--pawly-radius-card);
+    overflow: hidden;
+    background-color: var(--pawly-color-canvas);
+    margin-block-end: 2rem;
+  }
+
+  .pawly-article__img,
+  .pawly-related-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pawly-article__content {
+    font-size: var(--pawly-text-body-md);
+    line-height: 1.8;
+    color: var(--pawly-color-dark-secondary);
+  }
+
+  .pawly-article__content h2,
+  .pawly-article__content h3 {
+    color: var(--pawly-color-charcoal);
+    margin-block: 1.75rem 0.75rem;
+  }
+
+  .pawly-article__footer {
+    margin-block-start: 2.5rem;
+    padding-block-start: 1.5rem;
+    border-block-start: var(--pawly-border-thin);
+  }
+
+  .pawly-article-related {
+    margin-block-start: 3.5rem;
+  }
+
+  .pawly-related-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--pawly-color-white);
+    border: var(--pawly-border-thin);
+    border-radius: var(--pawly-radius-card);
+    overflow: hidden;
+    text-align: start;
+  }
+
+  .pawly-related-card__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    background-color: var(--pawly-color-soft-surface);
+    overflow: hidden;
+  }
+
+  .pawly-related-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pawly-color-gray-neutral);
+  }
+
+  .pawly-related-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.25rem;
+  }
+
+  .pawly-related-card__date {
+    font-size: var(--pawly-text-label-sm);
+    font-weight: 600;
+    color: var(--pawly-color-dark-muted);
+  }
+
+  .pawly-related-card__title {
+    margin: 0;
+    font-size: var(--pawly-text-product-title);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-related-card__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pawly-related-card__title a:hover {
+    text-decoration: underline;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PAWLY Article Detail",
+  "tag": "div",
+  "class": "pawly-section-wrapper",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author when available",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related",
+      "label": "Show related articles",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "related_eyebrow",
+      "label": "Related eyebrow",
+      "default": "Keep Reading"
+    },
+    {
+      "type": "text",
+      "id": "related_heading",
+      "label": "Related heading",
+      "default": "More from the Pet Journal"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWLY Article Detail"
+    }
+  ]
+}
+{% endschema %}

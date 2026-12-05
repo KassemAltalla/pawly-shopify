@@ -275,6 +275,11 @@ a.button {
 /* --------------------------------------------------------------------------
    Breadcrumbs
    -------------------------------------------------------------------------- */
+.pawly-breadcrumbs-bar {
+  background-color: var(--pawly-color-canvas);
+  border-block-end: var(--pawly-border-thin);
+}
+
 .pawly-breadcrumbs {
   padding-block: 0.875rem;
 }
@@ -626,6 +631,237 @@ product-card:hover .product-card__content {
 footer.footer {
   background-color: var(--pawly-color-white);
   border-block-start: var(--pawly-border-thin);
+}
+
+/* --------------------------------------------------------------------------
+   PAWLY Globe Language Switcher Dropdown
+   -------------------------------------------------------------------------- */
+.pawly-header-localization {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+@media screen and (max-width: 749px) {
+  #header-component .header__column--right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    grid-column: rightA-start / rightB-end;
+    grid-row: 1;
+  }
+
+  #header-component .header__column--right header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  #header-component .pawly-lang__trigger {
+    min-inline-size: 36px;
+    min-block-size: 36px;
+    padding-inline: 0.45rem;
+  }
+}
+
+.pawly-lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pawly-lang__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-inline-size: 40px;
+  min-block-size: 40px;
+  padding-block: 0.375rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--pawly-radius-pill);
+  border: var(--pawly-border-thin);
+  background-color: var(--pawly-color-white);
+  color: var(--pawly-color-charcoal);
+  font-family: var(--pawly-font-active);
+  font-size: var(--pawly-text-label-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.pawly-lang__trigger:hover,
+.pawly-lang.is-open .pawly-lang__trigger {
+  background-color: var(--pawly-color-soft-surface);
+  border-color: var(--pawly-color-charcoal);
+}
+
+.pawly-lang__trigger-code {
+  display: none;
+  letter-spacing: 0.03em;
+}
+
+@media screen and (min-width: 640px) {
+  .pawly-lang__trigger-code {
+    display: inline;
+  }
+}
+
+.pawly-lang__dropdown {
+  position: absolute;
+  inset-block-start: calc(100% + 0.5rem);
+  inset-inline-end: 0;
+  min-inline-size: 11.5rem;
+  max-inline-size: calc(100vw - 2rem);
+  background-color: var(--pawly-color-white);
+  border: var(--pawly-border-thin);
+  border-radius: var(--pawly-radius-card-mobile);
+  box-shadow: var(--pawly-shadow-flyout);
+  padding: 0.375rem;
+  z-index: 60;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.pawly-lang__dropdown[hidden] {
+  display: none;
+}
+
+.pawly-lang__form {
+  margin: 0;
+}
+
+.pawly-lang__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pawly-lang__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-block-size: 42px;
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
+  border: none;
+  border-radius: var(--pawly-radius-control);
+  background-color: transparent;
+  color: var(--pawly-color-charcoal);
+  font-family: var(--pawly-font-active);
+  font-size: var(--pawly-text-label-md);
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.pawly-lang__option:hover {
+  background-color: var(--pawly-color-canvas);
+}
+
+.pawly-lang__option.is-active {
+  background-color: var(--pawly-color-soft-surface);
+  font-weight: 700;
+}
+
+.pawly-lang__option-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.pawly-lang__option-code {
+  font-size: var(--pawly-text-label-sm);
+  font-weight: 600;
+  color: var(--pawly-color-dark-muted);
+}
+
+.pawly-lang__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: var(--pawly-radius-pill);
+  background-color: var(--pawly-color-primary);
+  color: var(--pawly-color-charcoal);
+}
+
+/* --------------------------------------------------------------------------
+   Native Shopify Legal Policy Pages (.shopify-policy__*)
+   -------------------------------------------------------------------------- */
+.shopify-policy__container {
+  max-inline-size: 54rem !important;
+  margin-block: 2rem 4rem !important;
+  margin-inline: auto !important;
+  background-color: var(--pawly-color-white);
+  border: var(--pawly-border-thin);
+  border-radius: var(--pawly-radius-card-lg);
+  padding: 2rem 1.5rem !important;
+  text-align: start;
+}
+
+@media screen and (min-width: 768px) {
+  .shopify-policy__container {
+    padding: 3rem !important;
+  }
+}
+
+.shopify-policy__title {
+  text-align: start !important;
+  padding-block-end: 1.5rem;
+  margin-block-end: 1.5rem;
+  border-block-end: var(--pawly-border-thin);
+}
+
+.shopify-policy__title h1 {
+  margin: 0;
+  font-size: var(--pawly-text-section);
+  font-weight: 700;
+  line-height: var(--pawly-leading-section);
+  color: var(--pawly-color-charcoal);
+}
+
+.shopify-policy__body {
+  font-size: var(--pawly-text-body-md);
+  line-height: 1.75;
+  color: var(--pawly-color-dark-secondary);
+}
+
+.shopify-policy__body h2,
+.shopify-policy__body h3 {
+  color: var(--pawly-color-charcoal);
+  margin-block: 1.5rem 0.625rem;
+}
+
+/* Shared Pill Chips (used across Pet Selector, FAQ, Legal, Blog, Article) */
+.pawly-chip {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.375rem;
+  padding-inline: 0.875rem;
+  border-radius: var(--pawly-radius-pill);
+  border: var(--pawly-border-thin);
+  background-color: var(--pawly-color-canvas);
+  color: var(--pawly-color-dark-muted);
+  font-size: var(--pawly-text-label-md);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.pawly-chip:hover {
+  background-color: var(--pawly-color-primary);
+  border-color: var(--pawly-color-primary);
+  color: var(--pawly-color-charcoal);
 }
 
 /* Reduced Motion Accessibility */

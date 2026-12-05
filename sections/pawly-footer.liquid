@@ -1,0 +1,625 @@
+{% comment %}
+  Section contract: PAWLY Footer.
+  Warm Modern Pet Retail multi-column footer using native Shopify link_list menus,
+  native customer newsletter form, native shop.policies legal links, and optional
+  merchant-configured contact/social details. Never fabricates contact info, links, or policies.
+{% endcomment %}
+
+{%- liquid
+  assign has_contact = false
+  if section.settings.contact_email != blank or section.settings.contact_phone != blank or section.settings.contact_location != blank
+    assign has_contact = true
+  endif
+
+  assign has_social = false
+  if section.settings.social_instagram != blank or section.settings.social_tiktok != blank or section.settings.social_x != blank or section.settings.social_youtube != blank or section.settings.social_snapchat != blank
+    assign has_social = true
+  endif
+
+  assign has_policies = false
+  for policy in shop.policies
+    if policy != blank
+      assign has_policies = true
+      break
+    endif
+  endfor
+-%}
+
+<div class="pawly-footer">
+  <div class="pawly-container">
+    {%- if section.settings.show_newsletter -%}
+      <div class="pawly-footer__newsletter">
+        <div class="pawly-footer__newsletter-copy">
+          <h2 class="pawly-footer__newsletter-title">
+            {{- section.settings.newsletter_heading | default: 'Join the PAWLY community' | escape -}}
+          </h2>
+          {%- if section.settings.newsletter_text != blank -%}
+            <p class="pawly-footer__newsletter-text">{{ section.settings.newsletter_text | escape }}</p>
+          {%- endif -%}
+        </div>
+
+        <div class="pawly-footer__newsletter-form">
+          {%- form 'customer', id: 'pawly-footer-newsletter' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            {%- if form.posted_successfully? -%}
+              <p class="pawly-footer__status pawly-footer__status--success" role="status">
+                {% render 'pawly-icons', name: 'check', size: 16 %}
+                <span>{{ 'pawly.newsletter.success' | t }}</span>
+              </p>
+            {%- endif -%}
+            {%- if form.errors -%}
+              <div class="pawly-footer__status pawly-footer__status--error" role="alert">
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+            <div class="pawly-footer__input-row">
+              <label class="visually-hidden" for="pawly-footer-email-{{ section.id }}">
+                {{ 'pawly.newsletter.email_label' | t }}
+              </label>
+              <input
+                id="pawly-footer-email-{{ section.id }}"
+                class="pawly-footer__input"
+                type="email"
+                name="contact[email]"
+                value="{{ form.email }}"
+                autocomplete="email"
+                required
+                placeholder="{{ 'pawly.newsletter.email_placeholder' | t }}"
+                {% if form.errors %}aria-invalid="true"{% endif %}
+              >
+              <button type="submit" class="pawly-btn pawly-btn--primary pawly-btn--sm">
+                {{ 'pawly.footer.subscribe' | t }}
+              </button>
+            </div>
+          {%- endform -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="pawly-footer__grid">
+      <div class="pawly-footer__brand">
+        <a class="pawly-footer__wordmark" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+          <span dir="ltr">PAWLY<span class="pawly-footer__dot">.</span></span>
+        </a>
+        <p class="pawly-footer__tagline">{{ 'pawly.brand.tagline' | t }}</p>
+        {%- if section.settings.brand_intro != blank -%}
+          <p class="pawly-footer__intro">{{ section.settings.brand_intro | escape }}</p>
+        {%- endif -%}
+
+        {%- if has_contact -%}
+          <ul class="pawly-footer__contact">
+            {%- if section.settings.contact_email != blank -%}
+              <li>
+                {% render 'pawly-icons', name: 'mail', size: 16 %}
+                <a href="mailto:{{ section.settings.contact_email | escape }}"><bdi>{{ section.settings.contact_email | escape }}</bdi></a>
+              </li>
+            {%- endif -%}
+            {%- if section.settings.contact_phone != blank -%}
+              <li>
+                {% render 'pawly-icons', name: 'phone', size: 16 %}
+                <a href="tel:{{ section.settings.contact_phone | remove: ' ' | escape }}"><bdi>{{ section.settings.contact_phone | escape }}</bdi></a>
+              </li>
+            {%- endif -%}
+            {%- if section.settings.contact_location != blank -%}
+              <li>
+                <span>{{ section.settings.contact_location | escape }}</span>
+              </li>
+            {%- endif -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if has_social -%}
+          <ul class="pawly-footer__social" aria-label="{{ 'pawly.footer.social_heading' | t }}">
+            {%- if section.settings.social_instagram != blank -%}
+              <li><a href="{{ section.settings.social_instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            {%- endif -%}
+            {%- if section.settings.social_tiktok != blank -%}
+              <li><a href="{{ section.settings.social_tiktok }}" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+            {%- endif -%}
+            {%- if section.settings.social_x != blank -%}
+              <li><a href="{{ section.settings.social_x }}" target="_blank" rel="noopener noreferrer">X</a></li>
+            {%- endif -%}
+            {%- if section.settings.social_youtube != blank -%}
+              <li><a href="{{ section.settings.social_youtube }}" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            {%- endif -%}
+            {%- if section.settings.social_snapchat != blank -%}
+              <li><a href="{{ section.settings.social_snapchat }}" target="_blank" rel="noopener noreferrer">Snapchat</a></li>
+            {%- endif -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'menu_column' -%}
+            {%- assign menu_obj = linklists[block.settings.menu] -%}
+            <div class="pawly-footer__col" {{ block.shopify_attributes }}>
+              <h3 class="pawly-footer__col-title">
+                {{- block.settings.heading | default: menu_obj.title | escape -}}
+              </h3>
+              {%- if menu_obj != blank and menu_obj.links.size > 0 -%}
+                <ul class="pawly-footer__links">
+                  {%- for link in menu_obj.links -%}
+                    <li>
+                      <a href="{{ link.url }}"><bdi>{{ link.title | escape }}</bdi></a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- elsif block.settings.fallback_collections -%}
+                <ul class="pawly-footer__links">
+                  {%- for col in collections limit: 4 -%}
+                    <li>
+                      <a href="{{ col.url }}"><bdi>{{ col.title | escape }}</bdi></a>
+                    </li>
+                  {%- endfor -%}
+                  <li>
+                    <a href="{{ routes.collections_url }}">{{ 'pawly.footer.all_collections' | t }}</a>
+                  </li>
+                  <li>
+                    <a href="{{ routes.all_products_collection_url }}">{{ 'pawly.actions.browse_catalog' | t }}</a>
+                  </li>
+                </ul>
+              {%- elsif block.settings.fallback_support -%}
+                <ul class="pawly-footer__links">
+                  <li><a href="{{ routes.search_url }}">{{ 'pawly.footer.search' | t }}</a></li>
+                  <li><a href="{{ routes.cart_url }}">{{ 'content.cart_title' | t }}</a></li>
+                  {%- if shop.customer_accounts_enabled -%}
+                    <li><a href="{{ routes.account_url }}">{{ 'content.account_title' | t }}</a></li>
+                  {%- endif -%}
+                </ul>
+              {%- endif -%}
+            </div>
+
+          {%- when 'legal_column' -%}
+            <div class="pawly-footer__col" {{ block.shopify_attributes }}>
+              <h3 class="pawly-footer__col-title">
+                {{- block.settings.heading | default: 'Legal' | escape -}}
+              </h3>
+              {%- if has_policies -%}
+                <ul class="pawly-footer__links">
+                  {%- for policy in shop.policies -%}
+                    {%- if policy != blank -%}
+                      <li>
+                        <a href="{{ policy.url }}"><bdi>{{ policy.title | escape }}</bdi></a>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              {%- else -%}
+                <p class="pawly-footer__empty-note">{{ 'pawly.footer.policies_pending' | t }}</p>
+              {%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="pawly-footer__bottom">
+      <p class="pawly-footer__copyright">
+        &copy; {{ 'now' | date: '%Y' }} <bdi>{{ shop.name | escape }}</bdi>. {{ 'pawly.footer.rights' | t }}
+      </p>
+
+      <div class="pawly-footer__utilities">
+        {%- if section.settings.show_language_switcher and localization.available_languages.size > 1 -%}
+          {% render 'pawly-language-switcher', id_suffix: 'footer' %}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .pawly-footer {
+    background-color: var(--pawly-color-white);
+    border-block-start: var(--pawly-border-thin);
+    padding-block: 3rem 2rem;
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-footer__newsletter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+    background-color: var(--pawly-color-canvas);
+    border: var(--pawly-border-thin);
+    border-radius: var(--pawly-radius-card);
+    padding: 1.5rem;
+    margin-block-end: 2.5rem;
+    text-align: start;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .pawly-footer__newsletter {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      padding: 2rem 2.25rem;
+    }
+  }
+
+  .pawly-footer__newsletter-title {
+    margin: 0 0 0.25rem;
+    font-size: var(--pawly-text-heading-sm);
+    font-weight: 700;
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-footer__newsletter-text {
+    margin: 0;
+    font-size: var(--pawly-text-body-md);
+    color: var(--pawly-color-dark-secondary);
+  }
+
+  .pawly-footer__input-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  @media screen and (min-width: 640px) {
+    .pawly-footer__input-row {
+      flex-direction: row;
+    }
+  }
+
+  .pawly-footer__input {
+    flex: 1 1 auto;
+    min-block-size: 44px;
+    padding-inline: 1rem;
+    border-radius: var(--pawly-radius-control);
+    border: var(--pawly-border-control);
+    background-color: var(--pawly-color-white);
+    color: var(--pawly-color-charcoal);
+    font-family: var(--pawly-font-active);
+    font-size: var(--pawly-text-body-md);
+  }
+
+  .pawly-footer__status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--pawly-radius-control);
+    margin: 0 0 0.75rem;
+    font-size: var(--pawly-text-label-md);
+    font-weight: 600;
+  }
+
+  .pawly-footer__status--success {
+    background-color: var(--pawly-color-soft-surface);
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-footer__status--error {
+    background-color: var(--pawly-color-error-surface);
+    color: var(--pawly-color-error-text);
+  }
+
+  .pawly-footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-block-end: 2.5rem;
+    border-block-end: var(--pawly-border-thin);
+    text-align: start;
+  }
+
+  @media screen and (min-width: 768px) {
+    .pawly-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .pawly-footer__grid {
+      grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+  }
+
+  .pawly-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .pawly-footer__wordmark {
+    display: inline-flex;
+    align-self: flex-start;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--pawly-color-charcoal);
+    text-decoration: none;
+  }
+
+  .pawly-footer__dot {
+    color: var(--pawly-color-primary-active);
+  }
+
+  .pawly-footer__tagline {
+    margin: 0;
+    font-size: var(--pawly-text-body-md);
+    font-weight: 600;
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-footer__intro {
+    margin: 0;
+    font-size: var(--pawly-text-label-md);
+    line-height: 1.6;
+    color: var(--pawly-color-dark-secondary);
+    max-inline-size: 22rem;
+  }
+
+  .pawly-footer__contact,
+  .pawly-footer__social,
+  .pawly-footer__links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pawly-footer__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block-start: 0.5rem;
+    font-size: var(--pawly-text-label-md);
+    color: var(--pawly-color-dark-muted);
+  }
+
+  .pawly-footer__contact li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .pawly-footer__contact a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pawly-footer__contact a:hover {
+    color: var(--pawly-color-charcoal);
+    text-decoration: underline;
+  }
+
+  .pawly-footer__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-block-start: 0.5rem;
+  }
+
+  .pawly-footer__social a {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.375rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--pawly-radius-pill);
+    border: var(--pawly-border-thin);
+    background-color: var(--pawly-color-canvas);
+    color: var(--pawly-color-charcoal);
+    font-size: var(--pawly-text-label-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .pawly-footer__social a:hover {
+    background-color: var(--pawly-color-primary);
+    border-color: var(--pawly-color-primary);
+  }
+
+  .pawly-footer__col-title {
+    margin: 0 0 0.875rem;
+    font-size: var(--pawly-text-label-md);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .pawly-footer__links a {
+    color: var(--pawly-color-dark-secondary);
+    font-size: var(--pawly-text-label-md);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .pawly-footer__links a:hover {
+    color: var(--pawly-color-charcoal);
+    text-decoration: underline;
+  }
+
+  .pawly-footer__empty-note {
+    margin: 0;
+    font-size: var(--pawly-text-label-md);
+    color: var(--pawly-color-gray-neutral);
+  }
+
+  .pawly-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block-start: 1.5rem;
+  }
+
+  .pawly-footer__copyright {
+    margin: 0;
+    font-size: var(--pawly-text-label-md);
+    color: var(--pawly-color-dark-muted);
+  }
+
+  .pawly-footer__utilities {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .pawly-footer .pawly-lang__dropdown {
+    inset-block-start: auto;
+    inset-block-end: calc(100% + 0.5rem);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PAWLY Footer",
+  "tag": "div",
+  "class": "pawly-section-wrapper",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Join the PAWLY community"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": "Newsletter description",
+      "default": "New arrivals, care guides, and store updates in your inbox."
+    },
+    {
+      "type": "textarea",
+      "id": "brand_intro",
+      "label": "Short brand introduction",
+      "default": "Curated everyday essentials for dogs, cats, birds, and small pets."
+    },
+    {
+      "type": "header",
+      "content": "Contact information (optional)"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Support email"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "Support phone"
+    },
+    {
+      "type": "text",
+      "id": "contact_location",
+      "label": "Location / city"
+    },
+    {
+      "type": "header",
+      "content": "Social links (optional)"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "social_tiktok",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "url",
+      "id": "social_x",
+      "label": "X URL"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "url",
+      "id": "social_snapchat",
+      "label": "Snapchat URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language_switcher",
+      "label": "Show language switcher in footer",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_column",
+      "name": "Navigation column",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Column heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Shopify menu"
+        },
+        {
+          "type": "checkbox",
+          "id": "fallback_collections",
+          "label": "Fallback to store collections when no menu is selected",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "fallback_support",
+          "label": "Fallback to Search/Cart/Account links when no menu is selected",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "legal_column",
+      "name": "Legal policies column",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Column heading",
+          "default": "Legal"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWLY Footer",
+      "blocks": [
+        {
+          "type": "menu_column",
+          "settings": { "heading": "Shop", "fallback_collections": true }
+        },
+        {
+          "type": "menu_column",
+          "settings": { "heading": "Customer Care", "fallback_support": true }
+        },
+        {
+          "type": "menu_column",
+          "settings": { "heading": "About", "menu": "main-menu" }
+        },
+        {
+          "type": "legal_column",
+          "settings": { "heading": "Legal" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

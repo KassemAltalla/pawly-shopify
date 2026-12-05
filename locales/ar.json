@@ -416,8 +416,45 @@
     "localization": {
       "currency_symbol": "ر.س",
       "switch_language": "تغيير اللغة",
+      "choose_language": "اختر اللغة",
       "language_en": "English",
       "language_ar": "العربية"
+    },
+    "footer": {
+      "subscribe": "اشترك",
+      "social_heading": "روابط التواصل الاجتماعي",
+      "all_collections": "جميع المجموعات",
+      "search": "بحث",
+      "policies_pending": "ستظهر سياسات المتجر هنا فور إعدادها في لوحة تحكم شوبيفاي.",
+      "rights": "جميع الحقوق محفوظة."
+    },
+    "legal": {
+      "eyebrow": "السياسات والشروط",
+      "empty_title": "لم يتم إعداد هذه السياسة بعد",
+      "empty_text": "أضف هذه السياسة من لوحة تحكم شوبيفاي عبر الإعدادات > السياسات لعرضها هنا.",
+      "other_policies": "سياسات المتجر"
+    },
+    "faq": {
+      "categories_label": "تصنيفات الأسئلة الشائعة",
+      "cat_orders": "الطلبات",
+      "cat_products": "المنتجات",
+      "cat_shipping": "الشحن والتوصيل",
+      "cat_returns": "الإرجاع والاسترداد",
+      "cat_payments": "الدفع",
+      "cat_account": "الحساب",
+      "cat_general": "عام"
+    },
+    "blog": {
+      "eyebrow": "مجلة الحيوانات الأليفة",
+      "topics": "مواضيع المدونة",
+      "all_topics": "جميع المواضيع",
+      "back_to_blog": "العودة إلى {{ blog_title }}"
+    },
+    "pagination": {
+      "label": "تصفح الصفحات",
+      "previous": "السابق",
+      "next": "التالي",
+      "page_of": "صفحة {{ current }} من {{ total }}"
     },
     "categories": {
       "dogs": "الكلاب",

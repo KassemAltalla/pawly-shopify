@@ -4,66 +4,22 @@
       "type": "pawly-breadcrumbs-bar",
       "settings": {}
     },
-    "main": {
-      "type": "main-page",
-      "blocks": {
-        "title": {
-          "type": "text",
-          "settings": {
-            "text": "<h1>{{ closest.page.title }}</h1>",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "center",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "content": {
-          "type": "text",
-          "settings": {
-            "text": "{{ closest.page.content }}",
-            "width": "100%",
-            "max_width": "narrow",
-            "alignment": "center",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "title",
-        "content"
-      ],
+    "pawly_about_hero": {
+      "type": "pawly-about-hero",
       "settings": {
-        "content_direction": "column",
-        "gap": 24,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 40,
-        "padding-block-end": 24
+        "eyebrow": "About PAWLY.",
+        "heading": "Happier pets. Happier homes.",
+        "subtitle": "A warm, modern destination built around everyday essentials for dogs, cats, birds, and small pets.",
+        "cta_label": "Explore Collections"
+      }
+    },
+    "pawly_about_story": {
+      "type": "pawly-about-story",
+      "settings": {
+        "eyebrow": "Our Story",
+        "heading": "Designed for joyful daily care",
+        "use_page_content": true,
+        "story_body": "<p>PAWLY brings together everyday nutrition, enrichment, grooming, and habitat essentials in a calm, easy-to-browse storefront for Arabic and English shoppers. Update this section in Shopify Pages or the Theme Editor to share your brand story.</p>"
       }
     },
     "pawly_why": {
@@ -109,9 +65,68 @@
         "p4"
       ],
       "settings": {
-        "eyebrow": "Our Philosophy",
-        "heading": "Warm Modern Pet Retail",
-        "subtitle": "Happier pets. Happier homes."
+        "eyebrow": "Our Values",
+        "heading": "Why pet parents choose PAWLY",
+        "subtitle": "Warm modern pet retail focused on quality, clarity, and effortless shopping."
+      }
+    },
+    "pawly_pet_categories": {
+      "type": "pawly-shop-by-pet",
+      "blocks": {
+        "dogs": {
+          "type": "pet_category",
+          "settings": {
+            "title": "Dogs",
+            "subtitle": "Food, treats, collars & beds",
+            "icon": "dog"
+          }
+        },
+        "cats": {
+          "type": "pet_category",
+          "settings": {
+            "title": "Cats",
+            "subtitle": "Food, litter, toys & scratchers",
+            "icon": "cat"
+          }
+        },
+        "birds": {
+          "type": "pet_category",
+          "settings": {
+            "title": "Birds",
+            "subtitle": "Seeds, cages, perches & feeders",
+            "icon": "bird"
+          }
+        },
+        "small_pets": {
+          "type": "pet_category",
+          "settings": {
+            "title": "Small Pets",
+            "subtitle": "Rabbits, hamsters & habitats",
+            "icon": "small-pet"
+          }
+        }
+      },
+      "block_order": [
+        "dogs",
+        "cats",
+        "birds",
+        "small_pets"
+      ],
+      "settings": {
+        "eyebrow": "Who We Serve",
+        "heading": "Thoughtful aisles for every companion",
+        "subtitle": "Explore essentials organized around each pet's daily routine.",
+        "link_label": "All collections"
+      }
+    },
+    "pawly_about_cta": {
+      "type": "pawly-promo-banner",
+      "settings": {
+        "tone": "charcoal",
+        "eyebrow": "Ready to Explore?",
+        "heading": "Discover everyday essentials for your companion",
+        "text": "Browse the catalog by pet type, collection, or daily care need.",
+        "cta_label": "Explore Collections"
       }
     },
     "pawly_newsletter": {
@@ -126,9 +141,11 @@
   },
   "order": [
     "pawly_breadcrumbs",
-    "main",
+    "pawly_about_hero",
+    "pawly_about_story",
     "pawly_why",
+    "pawly_pet_categories",
+    "pawly_about_cta",
     "pawly_newsletter"
   ]
 }
-

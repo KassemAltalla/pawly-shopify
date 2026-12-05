@@ -1,0 +1,205 @@
+{% comment %}
+  Section contract: PAWLY About Hero.
+  Editorial introduction for the About page with warm modern framing,
+  editable copy, optional hero photo, and neutral fallback visual.
+{% endcomment %}
+
+<section class="pawly-section">
+  <div class="pawly-container">
+    <div class="pawly-about-hero">
+      <div class="pawly-about-hero__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="pawly-eyebrow">
+            {% render 'pawly-icons', name: 'paw', size: 14 %}
+            <bdi>{{ section.settings.eyebrow | escape }}</bdi>
+          </span>
+        {%- endif -%}
+        <h1 class="pawly-about-hero__title">
+          {{- section.settings.heading | default: page.title | escape -}}
+        </h1>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="pawly-about-hero__subtitle">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.cta_label != blank -%}
+          <div class="pawly-about-hero__actions">
+            <a class="pawly-btn pawly-btn--primary" href="{{ section.settings.cta_link | default: routes.collections_url }}">
+              <span>{{ section.settings.cta_label | escape }}</span>
+              {% render 'pawly-icons', name: 'arrow', size: 18 %}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="pawly-about-hero__media">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1000
+            | image_tag:
+              class: 'pawly-about-hero__img',
+              loading: 'eager',
+              fetchpriority: 'high',
+              widths: '420, 680, 1000',
+              sizes: '(min-width: 1024px) 45vw, 100vw',
+              alt: section.settings.image.alt | default: section.settings.heading
+          }}
+        {%- else -%}
+          <div class="pawly-about-hero__visual" aria-hidden="true">
+            <span class="pawly-about-hero__wordmark" dir="ltr">PAWLY<span class="pawly-about-hero__dot">.</span></span>
+            <p class="pawly-about-hero__tagline">{{ 'pawly.brand.tagline' | t }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pawly-about-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    background-color: var(--pawly-color-white);
+    border: var(--pawly-border-thin);
+    border-radius: var(--pawly-radius-card-lg);
+    padding: 1.5rem;
+  }
+
+  @media screen and (min-width: 768px) {
+    .pawly-about-hero {
+      padding: 2.5rem;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .pawly-about-hero {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 3rem;
+      padding: 3.5rem;
+    }
+  }
+
+  .pawly-about-hero__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: start;
+  }
+
+  .pawly-about-hero__title {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, var(--pawly-text-hero));
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: var(--pawly-tracking-hero);
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-about-hero__subtitle {
+    margin: 0;
+    font-size: var(--pawly-text-body-lg);
+    line-height: var(--pawly-leading-body-lg);
+    color: var(--pawly-color-dark-secondary);
+    max-inline-size: 38rem;
+  }
+
+  .pawly-about-hero__actions {
+    padding-block-start: 0.5rem;
+  }
+
+  .pawly-about-hero__media {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--pawly-radius-card);
+    overflow: hidden;
+    background-color: var(--pawly-color-canvas);
+    border: var(--pawly-border-thin);
+  }
+
+  .pawly-about-hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pawly-about-hero__visual {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 2rem;
+    text-align: center;
+    background: radial-gradient(circle at top right, rgba(248, 221, 27, 0.28), transparent 60%), var(--pawly-color-canvas);
+  }
+
+  .pawly-about-hero__wordmark {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--pawly-color-charcoal);
+  }
+
+  .pawly-about-hero__dot {
+    color: var(--pawly-color-primary-active);
+  }
+
+  .pawly-about-hero__tagline {
+    margin: 0;
+    font-size: var(--pawly-text-body-md);
+    color: var(--pawly-color-dark-secondary);
+    font-weight: 500;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PAWLY About Hero",
+  "tag": "div",
+  "class": "pawly-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "About PAWLY."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Happier pets. Happier homes."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Supporting copy",
+      "default": "A warm, modern destination built around everyday essentials for dogs, cats, birds, and small pets."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Explore Collections"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Editorial image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PAWLY About Hero"
+    }
+  ]
+}
+{% endschema %}

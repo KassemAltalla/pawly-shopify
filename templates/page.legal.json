@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "pawly_breadcrumbs": {
+      "type": "pawly-breadcrumbs-bar",
+      "settings": {}
+    },
+    "pawly_policy": {
+      "type": "pawly-policy-page",
+      "settings": {
+        "policy_source": "page",
+        "fallback_title": "Store Policy"
+      }
+    }
+  },
+  "order": [
+    "pawly_breadcrumbs",
+    "pawly_policy"
+  ]
+}

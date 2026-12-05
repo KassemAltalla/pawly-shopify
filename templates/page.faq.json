@@ -4,74 +4,72 @@
       "type": "pawly-breadcrumbs-bar",
       "settings": {}
     },
-    "main": {
-      "type": "main-page",
+    "pawly_faq": {
+      "type": "pawly-faq",
       "blocks": {
-        "title": {
-          "type": "text",
+        "faq_orders_1": {
+          "type": "faq_item",
           "settings": {
-            "text": "<h1>{{ closest.page.title }}</h1>",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "center",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "category": "orders",
+            "question": "How can I check the status of my order?",
+            "answer": "<p>Merchant placeholder: Add your store's order tracking instructions and confirmation email details here in the Theme Editor.</p>"
+          }
         },
-        "content": {
-          "type": "text",
+        "faq_products_1": {
+          "type": "faq_item",
           "settings": {
-            "text": "{{ closest.page.content }}",
-            "width": "100%",
-            "max_width": "narrow",
-            "alignment": "center",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "category": "products",
+            "question": "How do I choose the right item for my pet?",
+            "answer": "<p>Merchant placeholder: Check each product page for available specifications, weight, ingredients, and usage details provided by the brand.</p>"
+          }
+        },
+        "faq_shipping_1": {
+          "type": "faq_item",
+          "settings": {
+            "category": "shipping",
+            "question": "Where do you ship and how are shipping rates calculated?",
+            "answer": "<p>Merchant placeholder: Add your store's verified shipping coverage and refer shoppers to the official Shipping Policy configured in Shopify Admin.</p>"
+          }
+        },
+        "faq_returns_1": {
+          "type": "faq_item",
+          "settings": {
+            "category": "returns",
+            "question": "How do returns and refunds work?",
+            "answer": "<p>Merchant placeholder: Add your store's verified return eligibility details and link to the Refund Policy configured in Shopify Admin.</p>"
+          }
+        },
+        "faq_payments_1": {
+          "type": "faq_item",
+          "settings": {
+            "category": "payments",
+            "question": "Which payment methods are accepted at checkout?",
+            "answer": "<p>Merchant placeholder: Available payment methods configured for your region are displayed securely during Shopify Checkout.</p>"
+          }
+        },
+        "faq_account_1": {
+          "type": "faq_item",
+          "settings": {
+            "category": "account",
+            "question": "Do I need an account to place an order?",
+            "answer": "<p>Merchant placeholder: Explain guest checkout and customer account benefits once your Shopify Admin customer account settings are finalized.</p>"
+          }
         }
       },
       "block_order": [
-        "title",
-        "content"
+        "faq_orders_1",
+        "faq_products_1",
+        "faq_shipping_1",
+        "faq_returns_1",
+        "faq_payments_1",
+        "faq_account_1"
       ],
       "settings": {
-        "content_direction": "column",
-        "gap": 24,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 40,
-        "padding-block-end": 24
-      }
-    },
-    "pawly_faq": {
-      "type": "pawly-faq",
-      "settings": {
-        "eyebrow": "Support",
+        "use_h1": true,
+        "group_by_category": true,
+        "eyebrow": "Help Center",
         "heading": "Frequently Asked Questions",
-        "subtitle": "Configure store FAQ items in the Theme Editor."
+        "subtitle": "Browse common topics below. Update placeholder answers in the Shopify Theme Editor to match your finalized store policies."
       }
     },
     "pawly_newsletter": {
@@ -86,9 +84,7 @@
   },
   "order": [
     "pawly_breadcrumbs",
-    "main",
     "pawly_faq",
     "pawly_newsletter"
   ]
 }
-
