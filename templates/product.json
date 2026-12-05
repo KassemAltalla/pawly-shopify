@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "pawly_breadcrumbs": {
       "type": "pawly-breadcrumbs-bar",
@@ -38,10 +39,11 @@
           "type": "_product-media-gallery",
           "static": true,
           "settings": {
-            "media_presentation": "grid",
+            "media_presentation": "carousel",
             "media_columns": "two",
             "image_gap": 4,
             "large_first_image": false,
+            "icons_style": "arrow",
             "slideshow_controls_style": "counter",
             "slideshow_mobile_controls_style": "dots",
             "thumbnail_position": "right",
@@ -120,6 +122,7 @@
                 "border_opacity": 100,
                 "border_color": "",
                 "border_radius": 0,
+                "link": "",
                 "open_in_new_tab": false,
                 "placeholder": "",
                 "padding-block-start": 0,
@@ -223,6 +226,7 @@
                 "stacking": true,
                 "text_color": "",
                 "show_pickup_availability": false,
+                "show_physical_stores": true,
                 "gift_card_form": true,
                 "recipient_button_style": "default",
                 "recipient_button_background": "{{ settings.color_palette.background }}",
@@ -318,14 +322,28 @@
       ],
       "settings": {
         "content_width": "content-center-aligned",
-        "desktop_media_position": "left",
+        "desktop_media_position": "right",
         "equal_columns": false,
         "limit_details_width": false,
-        "gap": 48,
+        "gap": 24,
         "enable_sticky_add_to_cart": true,
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
         "padding-block-end": 0
+      }
+    },
+    "pawly_product_details": {
+      "type": "pawly-product-details",
+      "settings": {
+        "eyebrow": "Product Details",
+        "heading": "Specifications & Care Guide"
+      }
+    },
+    "pawly_reviews": {
+      "type": "pawly-reviews-slot",
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "Customer Reviews"
       }
     },
     "product_recommendations_qggXJq": {
@@ -468,20 +486,6 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 48,
         "padding-block-end": 48
-      }
-    },
-    "pawly_product_details": {
-      "type": "pawly-product-details",
-      "settings": {
-        "eyebrow": "Product Details",
-        "heading": "Specifications & Care Guide"
-      }
-    },
-    "pawly_reviews": {
-      "type": "pawly-reviews-slot",
-      "settings": {
-        "eyebrow": "Reviews",
-        "heading": "Customer Reviews"
       }
     },
     "pawly_recently_viewed": {
