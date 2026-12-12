@@ -122,6 +122,46 @@
     },
     "pawly_featured_collections": {
       "type": "pawly-featured-collections",
+      "blocks": {
+        "collection_item_KK39VA": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "dogs",
+            "custom_title": "",
+            "fallback_icon": "paw"
+          }
+        },
+        "collection_item_yiP49T": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "cats",
+            "custom_title": "",
+            "fallback_icon": "paw"
+          }
+        },
+        "collection_item_cbiVar": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "birds",
+            "custom_title": "",
+            "fallback_icon": "paw"
+          }
+        },
+        "collection_item_UzPnEp": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "small-pets",
+            "custom_title": "",
+            "fallback_icon": "paw"
+          }
+        }
+      },
+      "block_order": [
+        "collection_item_KK39VA",
+        "collection_item_yiP49T",
+        "collection_item_cbiVar",
+        "collection_item_UzPnEp"
+      ],
       "settings": {
         "eyebrow": "Curated Collections",
         "heading": "Featured Collections",
