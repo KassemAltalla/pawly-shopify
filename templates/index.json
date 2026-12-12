@@ -126,7 +126,7 @@
         "collection_item_KK39VA": {
           "type": "collection_item",
           "settings": {
-            "collection": "dogs",
+            "collection": "cages-habitats",
             "custom_title": "",
             "fallback_icon": "paw"
           }
@@ -134,7 +134,7 @@
         "collection_item_yiP49T": {
           "type": "collection_item",
           "settings": {
-            "collection": "cats",
+            "collection": "pet-food",
             "custom_title": "",
             "fallback_icon": "paw"
           }
@@ -142,7 +142,7 @@
         "collection_item_cbiVar": {
           "type": "collection_item",
           "settings": {
-            "collection": "birds",
+            "collection": "pet-treats",
             "custom_title": "",
             "fallback_icon": "paw"
           }
@@ -150,7 +150,7 @@
         "collection_item_UzPnEp": {
           "type": "collection_item",
           "settings": {
-            "collection": "small-pets",
+            "collection": "toys-scratchers",
             "custom_title": "",
             "fallback_icon": "paw"
           }
